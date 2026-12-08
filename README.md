@@ -1,4 +1,4 @@
-# Segmento frente a píxel en la clasificación del manglar de la Ciénaga Grande de Santa Marta: qué aporta el contexto espacial a 10 m
+# Segmento frente a píxel en la clasificación de coberturas asociadas al manglar de la Ciénaga Grande de Santa Marta
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23709970.svg)](https://doi.org/10.5281/zenodo.23709970)
 
@@ -8,7 +8,7 @@ Código, resultados experimentales, figuras y protocolos de un trabajo académic
 
 **Cómo citar:**
 
-Quintero Fonseca, L. M. (2026). *Segmento frente a píxel en la clasificación del manglar de la Ciénaga Grande de Santa Marta: qué aporta el contexto espacial a 10 m* [Repositorio de código y resultados de un trabajo académico]. Universidad Nacional de Colombia. https://github.com/linaq11/CGSM-segmento-vs-pixel
+Quintero Fonseca, L. M. (2026). *Segmento frente a píxel en la clasificación de coberturas asociadas al manglar de la Ciénaga Grande de Santa Marta* [Repositorio de código y resultados de un trabajo académico]. Universidad Nacional de Colombia. https://github.com/linaq11/CGSM-segmento-vs-pixel
 
 ## Descripción
 
