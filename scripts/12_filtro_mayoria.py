@@ -99,7 +99,7 @@ def main():
         m0 = src.read(1)
     dom = m0 > 0
     aoi = gpd.read_file(AQUI.parent.parent / "AVANCE TESIS" / "AOI" / "AOI_tesis_CGSM_v1.geojson").to_crs(4326)
-    refs = {"INVEMAR_25k": gpd.read_file("C:/LINA/UNAL 2626-1/PROG_SIG/Docker_1/proyecto-cgsm/data/validation/invemar_manglar_25k.geojson").to_crs(9377),
+    refs = {"INVEMAR_25k": gpd.read_file(Path(os.environ.get("CGSM_INVEMAR_GEOJSON", AQUI.parent.parent / "PROG_SIG" / "Docker_1" / "proyecto-cgsm" / "data" / "validation" / "invemar_manglar_25k.geojson"))).to_crs(9377),
             "GMW_2020": gpd.read_file("zip://" + str(AQUI.parent.parent / "AVANCE TESIS" / "PROYECTO" / "gmw_v3_2020_vec.zip"), bbox=tuple(aoi.total_bounds)).to_crs(9377)}
     rasters = {rn: features.rasterize(((g, 1) for g in rg.geometry), out_shape=m0.shape, transform=trf, fill=0, dtype="uint8").astype(bool) & dom for rn, rg in refs.items()}
     ru = np.logical_or.reduce(list(rasters.values())); corr = (distance_transform_edt(~ru) * 10 <= 1000) & dom

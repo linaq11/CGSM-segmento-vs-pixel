@@ -1,0 +1,15 @@
+segmentador,grupo,n,macro_f1_pixel,macro_f1_voto
+sam,borde,208,0.538,0.364
+sam,interior,512,0.739,0.575
+sam_fino,borde,208,0.538,0.455
+sam_fino,interior,512,0.739,0.599
+slic,borde,208,0.538,0.358
+slic,interior,512,0.739,0.523
+slic_fino,borde,208,0.538,0.483
+slic_fino,interior,512,0.739,0.716
+slic_16ha,borde,208,0.538,0.432
+slic_16ha,interior,512,0.739,0.635
+slic_4ha,borde,208,0.538,0.426
+slic_4ha,interior,512,0.739,0.675
+slic_025ha,borde,208,0.538,0.547
+slic_025ha,interior,512,0.739,0.732

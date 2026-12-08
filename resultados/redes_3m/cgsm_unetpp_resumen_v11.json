@@ -1,0 +1,71 @@
+{
+ "n": 538,
+ "macro_f1": {
+  "maestro": 0.8375029467232438,
+  "red_pixel": 0.7841083396151409,
+  "red_3x3": 0.7863671781347399
+ },
+ "por_pliegue": {
+  "1": {
+   "maestro": 0.7948078920041537,
+   "red": 0.8447923757658271,
+   "n": 76
+  },
+  "2": {
+   "maestro": 0.8518518518518519,
+   "red": 0.8795986622073578,
+   "n": 108
+  },
+  "3": {
+   "maestro": 0.8554025423728814,
+   "red": 0.7965811965811966,
+   "n": 91
+  },
+  "4": {
+   "maestro": 0.8575664335664335,
+   "red": 0.716164994425864,
+   "n": 134
+  },
+  "5": {
+   "maestro": 0.7765308428108759,
+   "red": 0.6875048839571775,
+   "n": 129
+  }
+ },
+ "red_pixel_vs_maestro": {
+  "dif_macro_f1": -0.0534,
+  "p_permutacion": 0.0624,
+  "solo_red": 28,
+  "solo_maestro": 53,
+  "p_mcnemar": 0.0073
+ },
+ "red_3x3_vs_maestro": {
+  "dif_macro_f1": -0.0511,
+  "p_permutacion": 0.0922,
+  "solo_red": 28,
+  "solo_maestro": 52,
+  "p_mcnemar": 0.0097
+ },
+ "f1_por_clase": {
+  "maestro": {
+   "manglar": 0.797,
+   "no_manglar": 0.878
+  },
+  "red_pixel": {
+   "manglar": 0.724,
+   "no_manglar": 0.845
+  }
+ },
+ "corrige": {
+  "maestro_falla_red_acierta": 28,
+  "red_falla_maestro_acierta": 53,
+  "ambos_fallan": 54
+ },
+ "acuerdo_red_maestro": 0.8494,
+ "v13_880": {
+  "n": 662,
+  "macro_f1_red": 0.7232245240254962,
+  "f1_manglar": 0.6517311608961304
+ },
+ "regla": "reproduce"
+}

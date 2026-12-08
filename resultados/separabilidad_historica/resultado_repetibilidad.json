@@ -1,0 +1,22 @@
+{
+ "n": 40,
+ "fechas_iguales": 40,
+ "clase_acuerdo": 0.525,
+ "clase_acuerdo_ic95_wilson": [
+  0.375,
+  0.671
+ ],
+ "clase_kappa": 0.398,
+ "troncos_acuerdo": 0.625,
+ "troncos_kappa": 0.045,
+ "copa_n_pares": 40,
+ "copa_dif_mediana": 10.0,
+ "copa_dif<=10": 0.65,
+ "regla": {
+  "clase_acuerdo>=0.80": false,
+  "clase_kappa>=0.70": false,
+  "troncos_kappa>=0.70": false,
+  "copa_dif<=10_en>=80%": false
+ },
+ "cumple": false
+}

@@ -1,0 +1,31 @@
+== A. NDVI seco 2025 por clase (v1.1, 880 puntos)
+NDVI seco < 0.3 {'agua': '179/217', 'humedal_herbaceo': '9/139', 'manglar_degradado': '12/137', 'manglar_intacto': '3/179', 'otro': '15/68', 'vegetacion_flotante': '61/140'}
+NDVI seco < 0.4 {'agua': '188/217', 'humedal_herbaceo': '19/139', 'manglar_degradado': '27/137', 'manglar_intacto': '8/179', 'otro': '21/68', 'vegetacion_flotante': '67/140'}
+== B. Historia, degradado frente a humedal (n 137, 139)
+ndvi_1984_1990 AUC 0.626 mayor en humedal | medianas 0.32 0.58
+ndvi_1991_1995 AUC 0.618 mayor en humedal | medianas 0.23 0.43
+ndvi_1996_2000 AUC 0.596 mayor en humedal | medianas 0.43 0.56
+ndvi_2001_2005 AUC 0.549 mayor en humedal | medianas 0.52 0.57
+ndvi_2006_2010 AUC 0.512 mayor en humedal | medianas 0.59 0.60
+ndvi_2011_2015 AUC 0.572 mayor en humedal | medianas 0.55 0.58
+ndvi_2016_2020 AUC 0.578 mayor en humedal | medianas 0.53 0.56
+ndvi_2021_2025 AUC 0.654 mayor en humedal | medianas 0.59 0.66
+h_max AUC 0.624 mayor en humedal | medianas 0.66 0.71
+h_min AUC 0.593 mayor en humedal | medianas 0.16 0.36
+h_rango AUC 0.580 mayor en degradado | medianas 0.40 0.31
+h_ult_primero AUC 0.554 mayor en degradado | medianas 0.18 0.08
+h_pend AUC 0.569 mayor en degradado | medianas 0.02 0.01
+h_lustros_07 AUC 0.595 mayor en humedal | medianas 0.00 1.00
+== C. RF binario, fuera de pliegue
+94 variables AUC 0.641 macro-F1 0.627 | en zona indecisa (n 195) AUC 0.648
+94 + distancia AUC 0.661 macro-F1 0.648 | en zona indecisa (n 195) AUC 0.689
+94 + historia AUC 0.618 macro-F1 0.608 | en zona indecisa (n 195) AUC 0.609
+94 + distancia + historia AUC 0.653 macro-F1 0.674 | en zona indecisa (n 195) AUC 0.674
+solo distancia + historia AUC 0.557 macro-F1 0.529 | en zona indecisa (n 195) AUC 0.546
+== En la zona indecisa, n 195
+dist_ref AUC 0.711 mayor en humedal
+h_max AUC 0.607 mayor en humedal
+h_lustros_07 AUC 0.566 mayor en humedal
+h_ult_primero AUC 0.518 mayor en degradado
+ndvi_1984_1990 AUC 0.581 mayor en humedal
+ndvi_2021_2025 AUC 0.655 mayor en humedal

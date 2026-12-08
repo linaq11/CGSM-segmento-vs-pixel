@@ -1,0 +1,9 @@
+segmentador,entrada,grupo,n,macro_f1_pixel,macro_f1_segmento,exactitud_pixel,exactitud_segmento
+slic_025ha,s2_multitemporal,borde,208,0.501,0.494,0.558,0.534
+slic_025ha,s2_multitemporal,interior,512,0.687,0.667,0.736,0.727
+slic_025ha,alphaearth,borde,208,0.546,0.473,0.615,0.562
+slic_025ha,alphaearth,interior,512,0.74,0.703,0.785,0.75
+slic_025ha,s2_mas_alphaearth,borde,208,0.538,0.528,0.606,0.582
+slic_025ha,s2_mas_alphaearth,interior,512,0.739,0.718,0.777,0.76
+slic_025ha,pixel_mas_segmento,borde,208,0.538,0.576,0.606,0.615
+slic_025ha,pixel_mas_segmento,interior,512,0.739,0.743,0.777,0.783

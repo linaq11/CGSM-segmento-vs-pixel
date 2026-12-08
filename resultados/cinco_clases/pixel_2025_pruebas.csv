@@ -1,0 +1,4 @@
+contraste,dif_macro_f1,p_permutacion_bloques,mcnemar_b,mcnemar_c,p_mcnemar
+alphaearth − s2_multitemporal,0.058,0.006,77,40,0.0008
+s2_mas_alphaearth − s2_multitemporal,0.052,0.0075,50,19,0.0002
+s2_mas_alphaearth − alphaearth,-0.006,0.4845,24,30,0.4966

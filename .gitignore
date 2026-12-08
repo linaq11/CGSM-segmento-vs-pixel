@@ -7,3 +7,5 @@ __pycache__/
 *.safetensors
 datos/
 cache_*
+figuras/fig1_muestra_5c.png
+figuras/fig_flujo_miniaturas.png

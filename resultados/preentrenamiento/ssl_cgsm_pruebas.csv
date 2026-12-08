@@ -1,0 +1,8 @@
+familia,contraste,n,dif_media,reps_a_favor,reps,rep_mediana,dif_rep_mediana,p,p_holm,cumple,lectura
+principal,geo − aleatorio,50,0.0059,2,5,1,-0.0031,0.9515,1.0,False,
+principal,geo − aleatorio,100,-0.0558,0,5,2,-0.0583,0.1405,0.4215,False,
+principal,geo − aleatorio,todo,-0.0102,2,5,2,-0.0162,0.65,1.0,False,
+atribucion,geo − barajado,50,-0.0082,2,5,2,-0.0156,0.6485,1.0,False,
+atribucion,geo − barajado,100,-0.0111,2,5,4,-0.02,0.565,1.0,False,
+atribucion,geo − barajado,todo,-0.002,2,5,2,-0.0059,0.8085,1.0,False,
+secundaria,geo − rf_s2_multitemporal,todo,-0.0905,0,5,0,-0.0928,0.003,,,por debajo

@@ -42,7 +42,7 @@ def main():
         m = src.read(1); trf = src.transform
     dom = m > 0
     aoi = gpd.read_file(AQUI.parent / "AOI" / "AOI_tesis_CGSM_v1.geojson").to_crs(4326)
-    inv = gpd.read_file("C:/LINA/UNAL 2626-1/PROG_SIG/Docker_1/proyecto-cgsm/data/validation/invemar_manglar_25k.geojson").to_crs(9377)
+    inv = gpd.read_file(Path(os.environ.get("CGSM_INVEMAR_GEOJSON", AQUI.parent.parent / "PROG_SIG" / "Docker_1" / "proyecto-cgsm" / "data" / "validation" / "invemar_manglar_25k.geojson"))).to_crs(9377)
     gmw = gpd.read_file("zip://" + str(AQUI.parent / "PROYECTO" / "gmw_v3_2020_vec.zip"), bbox=tuple(aoi.total_bounds)).to_crs(9377)
     rz = lambda g: features.rasterize(((x, 1) for x in g.geometry), out_shape=m.shape, transform=trf, fill=0, dtype="uint8").astype(bool) & dom
     ru = rz(inv) | rz(gmw); corredor = (distance_transform_edt(~ru) * 10 <= 1000) & dom

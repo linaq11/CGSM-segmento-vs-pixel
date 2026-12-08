@@ -1,0 +1,5 @@
+brazo,n_vars,macro_f1_oof,exactitud,f1_humedal_herbaceo,f1_manglar_degradado
+pixel_mas_slic025_medias,188,0.602,0.644,0.361,0.545
+pixel_mas_slic025_medias_mas_s1,216,0.607,0.648,0.369,0.538
+pixel_mas_slic025_completo,258,0.613,0.651,0.407,0.566
+pixel_mas_slic025_completo_mas_s1,286,0.605,0.646,0.393,0.54

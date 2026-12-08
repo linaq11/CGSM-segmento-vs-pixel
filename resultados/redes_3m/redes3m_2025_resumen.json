@@ -1,0 +1,85 @@
+{
+ "n": 538,
+ "resumen": [
+  {
+   "brazo": "pixel_union_mismos_puntos",
+   "n": 538,
+   "macro_f1_oof": 0.591,
+   "min_pliegue": 0.472,
+   "max_pliegue": 0.603,
+   "exactitud": 0.675,
+   "f1_agua": 0.827,
+   "f1_humedal_herbaceo": 0.215,
+   "f1_manglar_degradado": 0.573,
+   "f1_manglar_intacto": 0.775,
+   "f1_otro": 0.549,
+   "f1_vegetacion_flotante": 0.606
+  },
+  {
+   "brazo": "unetpp_3m_etiquetas_debiles",
+   "n": 538,
+   "macro_f1_oof": 0.535,
+   "min_pliegue": 0.482,
+   "max_pliegue": 0.629,
+   "exactitud": 0.638,
+   "f1_agua": 0.811,
+   "f1_humedal_herbaceo": 0.213,
+   "f1_manglar_degradado": 0.491,
+   "f1_manglar_intacto": 0.754,
+   "f1_otro": 0.462,
+   "f1_vegetacion_flotante": 0.477
+  },
+  {
+   "brazo": "deeplab_3m_etiquetas_debiles",
+   "n": 538,
+   "macro_f1_oof": 0.533,
+   "min_pliegue": 0.424,
+   "max_pliegue": 0.554,
+   "exactitud": 0.645,
+   "f1_agua": 0.806,
+   "f1_humedal_herbaceo": 0.076,
+   "f1_manglar_degradado": 0.535,
+   "f1_manglar_intacto": 0.764,
+   "f1_otro": 0.471,
+   "f1_vegetacion_flotante": 0.55
+  }
+ ],
+ "pruebas": [
+  {
+   "brazo": "unetpp_3m_etiquetas_debiles",
+   "entrada": "planet_20251216 RGB 3 m",
+   "contraste": "unetpp 3 m − pixel union",
+   "dif_macro_f1": -0.056,
+   "p_permutacion_bloques": 0.0812,
+   "mcnemar_b": 41,
+   "mcnemar_c": 61,
+   "p_mcnemar": 0.0594,
+   "acuerdo_con_pixel": 0.717,
+   "regla": "iguala"
+  },
+  {
+   "brazo": "deeplab_3m_etiquetas_debiles",
+   "entrada": "planet_20251216 RGB 3 m",
+   "contraste": "deeplab 3 m − pixel union",
+   "dif_macro_f1": -0.057,
+   "p_permutacion_bloques": 0.0128,
+   "mcnemar_b": 31,
+   "mcnemar_c": 47,
+   "p_mcnemar": 0.0888,
+   "acuerdo_con_pixel": 0.762,
+   "regla": "por_debajo"
+  },
+  {
+   "brazo": "arquitectura",
+   "entrada": "planet_20251216 RGB 3 m",
+   "contraste": "unetpp − deeplab",
+   "dif_macro_f1": 0.001,
+   "p_permutacion_bloques": 0.9476,
+   "mcnemar_b": 29,
+   "mcnemar_c": 33,
+   "p_mcnemar": 0.7035,
+   "acuerdo_con_pixel": 0.81,
+   "regla": "no_importa"
+  }
+ ]
+}

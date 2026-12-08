@@ -2,107 +2,128 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23709970.svg)](https://doi.org/10.5281/zenodo.23709970)
 
-Código, resultados tabulados y figuras de un estudio desarrollado en la Maestría en Geomática de la Universidad Nacional de Colombia (2026).
+Código, resultados experimentales, figuras y protocolos de un trabajo académico desarrollado en la asignatura Percepción Remota Avanzada de la Maestría en Geomática de la Universidad Nacional de Colombia (2026).
 
 **Autora:** Lina María Quintero Fonseca
 
-El estudio mide qué aporta la segmentación de imágenes a la clasificación de coberturas del manglar de la Ciénaga Grande de Santa Marta (CGSM) frente a la decisión por píxel, con los mismos puntos de referencia de 2025, el mismo Random Forest y la misma validación por bloques espaciales. Compara el Segment Anything Model (SAM) en dos configuraciones, SLIC en cinco escalas (de 139 a 0,25 ha) y Felzenszwalb a 0,25 y 1 ha, en tres entradas (30 variables espectrales de Sentinel-2, 64 dimensiones de AlphaEarth y su unión), con una familia de contrastes declarada de antemano y corregida por Holm. Añade la delimitación del manglar frente a INVEMAR 1:25.000 y Global Mangrove Watch 2020, exploratorios con DeepLabV3+, k vecinos y propagación de etiquetas sobre AlphaEarth, una extensión con trece pruebas (filtro de mayoría, bordes adaptativos, SAM con indicaciones y por texto, cambio por objeto, serie mensual, ECOSTRESS, Prithvi-EO 2.0, contexto multiescala, suavizado de probabilidades, objetos sobre el embedding y Sentinel-1) y una segunda ronda de muestra con 100 puntos dirigidos etiquetados a ciegas, sobre la que se repite la cadena completa con 820 puntos.
+**Cómo citar:**
 
-El informe completo de este trabajo forma parte de la tesis de maestría en curso de la autora y se publicará con ella; este repositorio contiene el código, los resultados tabulados y las figuras que lo sustentan. El plan declarado antes de correr la familia de contrastes está en `informe/PLAN_informe2.md` y las tablas de resultados con su lectura en `resultados/resultados_informe2.md`.
+Quintero Fonseca, L. M. (2026). *Segmento frente a píxel en la clasificación del manglar de la Ciénaga Grande de Santa Marta: qué aporta el contexto espacial a 10 m* [Repositorio de código y resultados de un trabajo académico]. Universidad Nacional de Colombia. https://github.com/linaq11/CGSM-segmento-vs-pixel
 
-## Contenido del repositorio
+## Descripción
 
-| Carpeta | Contenido |
-|---|---|
-| `scripts/` | 26 scripts de Python de la primera ronda (720 puntos), numerados en el orden del flujo. Cada uno documenta en su cabecera su propósito, los archivos de entrada, los productos que genera y la forma de ejecutarlo. |
-| `scripts/segunda_ronda/` | Las copias de los scripts 01, 03, 05, 06, 12 y 21 ajustadas a la muestra de 820 puntos, más `24_s1_entrada.py` (Sentinel-1 como entrada) y `25_curva_humedal.py` (curva de aprendizaje de la clase humedal). |
-| `scripts/muestra_2025/` | Tres scripts de la muestra de referencia que los anteriores importan o que generan los puntos dirigidos: el módulo de validación cruzada y pruebas (`40_ablacion_entradas.py`) y el sorteo de las rondas dirigidas 2 y 3 con su herramienta de etiquetado a ciegas para Earth Engine. |
-| `resultados/` | Tablas CSV y archivos de texto generados por los scripts: resúmenes por brazo, contrastes con p de permutación y de McNemar, bordes e interior, F1 por clase, delimitación, transferencia temporal, cambio por objeto y calibración de Felzenszwalb. La subcarpeta `segunda_ronda/` contiene las mismas tablas para los 820 puntos. |
-| `figuras/` | Las nueve figuras del informe en PNG. |
-| `informe/` | Plan preregistrado de los contrastes. |
-| `DOCUMENTACION_scripts.md` | Cabeceras y comentarios de todos los scripts, reunidos por `generar_documentacion.py`. |
+El trabajo examina los límites de la cartografía de ecosistemas heterogéneos mediante percepción remota, con los manglares de la Ciénaga Grande de Santa Marta (CGSM), Colombia, como caso de estudio. Evalúa cómo la escala espacial, la unidad de decisión, la definición de las clases y la incertidumbre de las referencias condicionan el desempeño de la clasificación por píxel y por segmento.
 
-No se incluyen los archivos por punto de la muestra de referencia de 2025 (coordenadas, etiquetas, variables extraídas, predicciones fuera de pliegue por punto, agregados por segmento), ni los rásteres de entrada y salida (`datos/`: compuestos de Sentinel-2, mapas de segmentos de SAM, SLIC y Felzenszwalb, mapas por píxel y por pliegue, compuestos trimestrales para Prithvi, PCA de AlphaEarth), ni los pesos de SAM ViT-H, Prithvi-EO 2.0 y Grounding DINO. Todos se regeneran o se descargan con los scripts.
+El diseño principal compara la decisión por píxel con la decisión por segmento de SAM, SLIC y Felzenszwalb, sobre 720 puntos de referencia de 2025, con Random Forest de 500 árboles y validación cruzada por bloques espaciales de 12 km con búfer de 2,6 km. Se evalúan tres entradas:
+
+- 30 variables espectrales multitemporales de Sentinel-2.
+- 64 dimensiones de AlphaEarth.
+- Su unión, con 94 predictores.
+
+Para separar el efecto del contexto del de la unidad de decisión, se comparan la clasificación por segmento, el contexto del segmento como predictor del píxel y el voto por mayoría dentro del segmento. Los experimentos complementarios amplían ese diseño con otras muestras (820 y 880 puntos), otras fuentes de datos y otras arquitecturas, descritas en `protocolos/`.
+
+La leyenda principal tiene cinco clases: agua, manglar intacto, clase abierta, vegetación flotante y otro. La clase abierta agrupa el humedal herbáceo y el manglar degradado, después de evaluar la repetibilidad de la interpretación visual y el solapamiento estructural entre ambas coberturas; la agrupación se adoptó antes de repetir la familia de contrastes. La leyenda original de seis clases se conserva como análisis de sensibilidad.
+
+## Resultados principales
+
+- La segmentación no mejoró significativamente la clasificación por píxel. En cinco clases, los 18 contrastes significativos de la familia de 47, corregida por Holm, favorecieron al píxel.
+- Las pérdidas crecieron con el tamaño de los segmentos; las mayores correspondieron a SAM grueso y a SLIC de 139 ha.
+- El contexto del segmento como predictor no produjo mejoras significativas, aunque con objetos pequeños se observaron ganancias descriptivas en los puntos de borde.
+- La detección de cambios por objeto redujo la fragmentación espacial, sin una mejora demostrada de la exactitud temática.
+- De 60 puntos donde el mapa identificó manglar fuera del corredor de 1 km de las referencias cartográficas, 26 correspondieron a manglar: el desacuerdo incluye tanto errores del mapa como omisiones de las referencias.
+- La información histórica de Landsat, la hiperespectral de EMIT y los predictores adicionales no resolvieron la confusión entre humedal herbáceo y manglar degradado en las condiciones evaluadas.
 
 ## Flujo de trabajo
 
-| Etapa | Scripts principales | Salidas principales |
-|---|---|---|
-| 1. Compuesto y variables por punto | `00_compuesto_seco_2025`, `01_variables_2025` | `datos/compuesto_seco_2025_rgb.tif`; 94 variables por punto; línea base por píxel (`pixel_2025_*.csv`) |
-| 2. Segmentación y agregación | `02_segmentar` (SAM grueso y fino, SLIC en cinco escalas), `13_felzenszwalb`, `23_felz_embedding`, `03_clasificar_segmentos` | `datos/segmentos_*.tif`; medias y desviaciones por segmento en Earth Engine; brazos por segmento (`segmento_2025_*_<seg>.csv`) |
-| 3. Familia de contrastes, mapas, voto y delimitación | `05_pruebas_holm`, `06_mapas`, `04_transferencia` | Tabla de 35 contrastes con Holm; mapas por pliegue; voto por mayoría (`voto_2025_*.csv`); delimitación contra INVEMAR y GMW (`delimitacion_2025.csv`); transferencia 2021 a 2025 |
-| 4. Exploratorios | `08_deeplab`, `09_deeplab_corregido`, `10_propagacion_alphaearth`, `07_tessera_2025` | DeepLabV3+ con etiquetas débiles; k vecinos y propagación sobre AlphaEarth; cobertura de TESSERA (no disponible) |
-| 5. Extensión posterior al cierre | `12_filtro_mayoria`, `14_sam_puntos`, `15_cambio_objeto`, `16_texto_langsam`, `17_serie_temporal`, `18_ecostress_entrada`, `19a_compuestos_trimestrales`, `19_prithvi`, `21_contexto_multiescala`, `22_suavizado_prob` | Tabla 7 del informe (`filtro5_*`, `sam_puntos_*`, `cambio_2025_*`, `texto_2025_*`, `serie_2025_*`, `ecostress_2025_*`, `prithvi_2025_*`, `multiescala_2025_*`, `suavizado_2025_*`) |
-| 6. Segunda ronda de muestra | `muestra_2025/50_puntos_dirigidos_2026-10`, `muestra_2025/51_puntos_humedal_2026-10`, `segunda_ronda/*` | 100 puntos dirigidos y herramienta de etiquetado; tablas de los 820 puntos; Sentinel-1 (`s1_2025_*`); curva de aprendizaje (`curva_humedal_820.csv`, `fusion_humedal_degradado_820.csv`) |
-| 7. Figuras e informe | `11_figuras`, `26_fig9_segunda_ronda`, `informe_a_word` | `figuras/fig1` a `fig9` |
+| Etapa | Análisis |
+|---|---|
+| 1 | Compuestos de Sentinel-2, AlphaEarth y clasificación por píxel |
+| 2 | Segmentación con SAM, SLIC y Felzenszwalb |
+| 3 | Contrastes estadísticos, mapas, voto por mayoría y delimitación |
+| 4 | Sensibilidad a la leyenda de cinco y seis clases |
+| 5 | Aprendizaje débilmente supervisado, k vecinos y propagación de etiquetas |
+| 6 | Experimentos complementarios de segmentación, predictores y arquitecturas |
+| 7 | Ampliación de la muestra a 820 puntos y curva de aprendizaje del humedal |
+| 8 | Segmentación semántica a 3 m con PlanetScope |
+| 9 | Eficiencia de etiquetado de las tres entradas |
+| 10 | Separabilidad temática con Landsat, EMIT e indicadores estructurales |
+| 11 | Preentrenamiento autosupervisado con geocluster |
+| 12 | Análisis exploratorio, tablas agregadas y figuras |
+
+Los protocolos distinguen los contrastes definidos antes de su ejecución, los análisis exploratorios y las modificaciones posteriores a los resultados.
+
+## Estructura del repositorio
+
+| Ruta | Contenido |
+|---|---|
+| `scripts/` | Procesamiento, segmentación, clasificación, validación y análisis estadístico |
+| `scripts/muestra_2025/` | Diseño muestral, etiquetado y funciones compartidas de validación |
+| `scripts/segunda_ronda/` | Muestra ampliada y Sentinel-1 |
+| `scripts/redes_3m/` | Segmentación semántica con UNet++ y DeepLabV3+ |
+| `scripts/separabilidad_historica/` | Repetibilidad, NDVI histórico y separabilidad temática |
+| `scripts/emit/` | Procesamiento y evaluación de EMIT |
+| `scripts/preentrenamiento/` | Aprendizaje autosupervisado con geocluster |
+| `resultados/` | Resultados tabulados y análisis de sensibilidad |
+| `resultados/agregados/` | Tablas agregadas que respaldan cifras sin otro archivo de resultados |
+| `figuras/` | Figuras en PNG |
+| `protocolos/` | Diseño experimental, prerregistros, desviaciones documentadas y trazabilidad de tablas y figuras |
+| `DOCUMENTACION_scripts.md` | Documentación detallada de los scripts, las figuras, los datos y la configuración |
+| `requirements.txt` | Dependencias de Python |
 
 ## Datos externos
 
-### Cubo de datos de la tesis en Earth Engine
+| Fuente | Uso |
+|---|---|
+| Sentinel-2 L2A | Variables espectrales y compuestos multitemporales a 10 m |
+| Sentinel-1 GRD | Retrodispersión VV y VH |
+| AlphaEarth | Embeddings anuales de 2025 |
+| ESA WorldCover 2021 | Etiquetas débiles y transferencia temporal |
+| ECOSTRESS | Temperatura superficial diurna y nocturna |
+| Landsat Collection 2 | Trayectorias de NDVI desde 1984 |
+| PlanetScope | Segmentación semántica a 3 m |
+| EMIT L2A | Separabilidad hiperespectral a 60 m |
+| INVEMAR 1:25.000 | Cartografía de referencia del manglar |
+| Global Mangrove Watch v3 | Extensión de manglar de 2020 |
 
-Las variables espectrales se leen de un cubo mensual de Sentinel-2 (seis bandas, 10 m, 2025) y de Sentinel-1 (VV y VH en dB, 10 m, 2015 a 2025) publicado como activos privados del proyecto de Earth Engine de la tesis (`projects/basic-buttress-338101/assets/cgsm_datacube_v1/`). Los scripts que los usan requieren acceso a ese proyecto o la sustitución de las rutas por un cubo equivalente construido desde `COPERNICUS/S2_SR_HARMONIZED` y `COPERNICUS/S1_GRD`.
+Las variables de Sentinel-2 y Sentinel-1 se leen de un cubo de datos propio en Google Earth Engine, publicado como activos privados; pueden sustituirse por un cubo equivalente construido desde `COPERNICUS/S2_SR_HARMONIZED` y `COPERNICUS/S1_GRD`. Las demás fuentes de Earth Engine son `GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL`, `ESA/WorldCover/v200` y `NASA/ECOSTRESS/L2T_LSTE/V2`.
 
-### Google Earth Engine (catálogo público)
+El mosaico de PlanetScope es del 16 de diciembre de 2025 y se construyó con 14 escenas y sus máscaras UDM2. Las escenas de EMIT son del 19 de febrero y del 27 de marzo de 2025.
 
-- AlphaEarth: `GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL`, 2025.
-- ESA WorldCover 2021 (`ESA/WorldCover/v200`) para las etiquetas débiles de la transferencia temporal.
-- ECOSTRESS LST (`NASA/ECOSTRESS/L2T_LSTE/V2`) para la extensión de temperatura de superficie.
+Los modelos preentrenados son Segment Anything Model (ViT-H), Prithvi-EO 2.0 (300M), Grounding DINO, y DeepLabV3+ y UNet++ con ResNet-34 preentrenada en ImageNet.
 
-### Referencias cartográficas del manglar
+## Instalación y ejecución
 
-- INVEMAR, cartografía del manglar de la CGSM a escala 1:25.000.
-- Global Mangrove Watch v3, 2020 (CC BY 4.0).
-
-### Modelos preentrenados
-
-- Segment Anything Model ViT-H (Meta).
-- Prithvi-EO 2.0, 300M (IBM y NASA): `prithvi_mae.py`, `config.json` y `Prithvi_EO_V2_300M.pt` del repositorio de Hugging Face `ibm-nasa-geospatial/Prithvi-EO-2.0-300M`, colocados en `datos/prithvi/`.
-- Grounding DINO tiny (IDEA Research), por `transformers`.
-- DeepLabV3+ con ResNet-34 de `segmentation-models-pytorch`, siguiendo la plantilla de `geoai`.
-
-### Muestra de referencia de 2025
-
-Los 720 puntos de referencia de 2025, sus 100 puntos dirigidos de la segunda ronda, su esquema de validación cruzada por bloques y su reserva de validación son un producto propio de la tesis en elaboración y no se distribuyen con el informe. Los scripts los leen de `AVANCE TESIS/MUESTRA_2025/` (`etiquetas_2025.csv`, `pliegues_cv.csv`, `etiquetas_2025_ampliada.csv`, `pliegues_cv_ampliada.csv`, `reserva_validacion.geojson`), con las columnas `id, lon, lat, clase_final, borde_final` y `id, bloque12, pliegue`.
-
-## Ejecución
-
-Se recomienda Python 3.12 o superior. Las dependencias se instalan con:
+Se recomienda Python 3.12 o superior.
 
 ```bash
+git clone https://github.com/linaq11/CGSM-segmento-vs-pixel.git
+cd CGSM-segmento-vs-pixel
 pip install -r requirements.txt
 ```
 
-Los scripts se ejecutan desde la carpeta `scripts/` en el orden de las etapas. Las etapas 3 a 7 trabajan sobre los CSV y los rásteres de las etapas 1 y 2, de modo que los resultados tabulados del repositorio permiten reconstruir las tablas y figuras del informe sin volver a segmentar. SAM ViT-H sobre el dominio completo tarda cerca de 17 minutos en la configuración gruesa y 130 en la fina con una GPU de 8 GB; DeepLabV3+, Prithvi y Grounding DINO también requieren GPU.
+Los scripts se ejecutan desde `scripts/`, en el orden del flujo de trabajo. La lectura en cinco clases se activa con la variable de entorno `INFORME2_LEYENDA=5` en los scripts que la admiten. La extracción de variables requiere autenticación en Google Earth Engine, y los modelos de aprendizaje profundo, una GPU.
 
-### Consideraciones locales
+Las rutas de los datos externos se configuran con estas variables de entorno, todas opcionales:
 
-En Windows, una instalación paralela de PostGIS puede dejar en `PROJ_DATA` una base de datos de PROJ incompatible con la de `rasterio`. Los scripts fijan de forma explícita la ruta de PROJ del entorno de Python antes de importar `rasterio`.
+| Variable | Contenido |
+|---|---|
+| `CGSM_INVEMAR_GEOJSON` | Cartografía de manglar de INVEMAR |
+| `CGSM_NATURALEARTH_DIR` | Capas administrativas de Natural Earth |
+| `CGSM_EMIT_DIR` | Escenas EMIT L2A RFL |
+| `CGSM_NISAR_DIR` | CSV de polarimetría de NISAR |
+| `CGSM_GDL_REPO` | Copia local de geo-deep-learning |
+| `CGSM_PIXEL_OOF` | Predicción fuera de pliegue del píxel que usa `16_texto_langsam.py` (para las cifras del informe, la de las etiquetas v1.1) |
 
-Los scripts localizan la muestra de referencia y el área de estudio con rutas relativas a la carpeta del curso, que deben cambiarse al ejecutar el flujo en otro equipo:
+Los valores por defecto, los scripts que usa cada variable, los tiempos de ejecución y las particularidades de instalación en Windows se detallan en `DOCUMENTACION_scripts.md`.
 
-```text
-../../AVANCE TESIS/MUESTRA_2025/
-../../AVANCE TESIS/AOI/AOI_tesis_CGSM_v1.geojson
-```
+## Disponibilidad de datos y reproducibilidad
 
-La extracción de variables por segmento se hace en Earth Engine y requiere `ee.Initialize(project=<proyecto>)` con un proyecto propio.
+El repositorio contiene el código, los resultados tabulados y agregados, las figuras y los protocolos. Las semillas, las particiones espaciales, los criterios estadísticos y las decisiones metodológicas están fijados en los scripts y en `protocolos/`.
 
-## Reproducibilidad
+No se distribuyen los datos por punto de la muestra de referencia (coordenadas, etiquetas, predicciones y variables extraídas) ni la reserva de validación independiente, ni las figuras que ubican los puntos (`figuras/fig1_muestra_5c.png` y `figuras/fig_flujo_miniaturas.png`, que `11_figuras.py` y `34_figura_flujo.py` regeneran), porque son un producto propio de una investigación en curso. Tampoco se incluyen los rásteres, las imágenes de PlanetScope, los pesos de los modelos ni las escenas originales de EMIT.
 
-El repositorio contiene los scripts, el plan declarado antes de las pruebas, los resultados tabulados y las figuras necesarios para reconstruir los análisis del informe. Las semillas, los pliegues, el búfer y la familia de contrastes están fijados en los scripts. Los archivos de gran tamaño y los datos de repositorios externos no se duplican, sino que se recuperan de sus fuentes. La muestra de referencia de 2025 es la única entrada que no se publica.
-
-## Cómo citar
-
-Quintero Fonseca, L. M. (2026). *Segmento frente a píxel en la clasificación del manglar de la Ciénaga Grande de Santa Marta: qué aporta el contexto espacial a 10 m* [Informe 2, curso Percepción Remota Avanzada]. Universidad Nacional de Colombia. https://github.com/linaq11/CGSM-segmento-vs-pixel
+Con los resultados experimentales disponibles en el repositorio se pueden consultar y recalcular las tablas y las figuras de resumen. La reproducción completa de los experimentos, y de las figuras que parten de observaciones individuales, requiere la muestra de referencia y los datos externos.
 
 ## Licencia
 
-El código se distribuye bajo licencia MIT (véase `LICENSE`). Los datos y productos de terceros conservan las condiciones de uso de sus fuentes:
-
-- Copernicus Sentinel-1 y Sentinel-2: ESA.
-- AlphaEarth Satellite Embedding: Google, CC BY 4.0.
-- ESA WorldCover: CC BY 4.0.
-- Global Mangrove Watch: CC BY 4.0.
-- ECOSTRESS: NASA.
-- INVEMAR: según las condiciones de su portal de datos.
-- Segment Anything Model: Apache 2.0. Prithvi-EO 2.0: Apache 2.0. Grounding DINO: Apache 2.0.
+El código se distribuye bajo licencia MIT (`LICENSE`). Los datos, las imágenes y los modelos de terceros conservan las condiciones de uso de sus fuentes, detalladas en `DOCUMENTACION_scripts.md`. Las imágenes de PlanetScope no se redistribuyen.

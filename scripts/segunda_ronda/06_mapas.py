@@ -175,7 +175,7 @@ def delimitacion(segmentadores):
         pixel = src.read(1); trf = src.transform; shp = pixel.shape; dom = pixel > 0
     aoi = gpd.read_file(AQUI.parent.parent / "AVANCE TESIS" / "AOI" / "AOI_tesis_CGSM_v1.geojson").to_crs(4326)
     refs = {}
-    inv = Path("C:/LINA/UNAL 2626-1/PROG_SIG/Docker_1/proyecto-cgsm/data/validation/invemar_manglar_25k.geojson")
+    inv = Path(os.environ.get("CGSM_INVEMAR_GEOJSON", AQUI.parent.parent / "PROG_SIG" / "Docker_1" / "proyecto-cgsm" / "data" / "validation" / "invemar_manglar_25k.geojson"))
     if inv.exists():
         refs["INVEMAR_25k"] = gpd.read_file(inv).to_crs(9377)
     gmw_zip = AQUI.parent.parent / "AVANCE TESIS" / "PROYECTO" / "gmw_v3_2020_vec.zip"

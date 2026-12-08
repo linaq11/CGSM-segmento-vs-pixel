@@ -3,8 +3,11 @@ r"""Extensión del Informe 2 (decisión de Lina, 2026-10-19): segmentación por 
 (Grounding DINO 'tiny' de transformers para las cajas y SAM ViT-H para las máscaras; equivalente a LangSAM de samgeo, Wu y Osco 2023). Indicación "mangrove" sobre teselas de 1024 px del compuesto
 RGB de estación seca 2025. No usa etiquetas, así que se evalúa en los 720 puntos sin pliegues: F1 de manglar (intacto +
 degradado) frente a no manglar, y delimitación contra INVEMAR y GMW en el corredor de 1 km como los demás mapas.
+La referencia del píxel es su predicción fuera de pliegue (brazo unión de pixel_2025_oof.csv, ruta en CGSM_PIXEL_OOF): el mapa
+final por píxel se entrenó con estos mismos puntos y daba F1 = 1,0 por construcción (corregido el 2026-12-08). Sin la variable
+lee pixel_2025_oof.csv junto al script; las cifras del Informe 2 usan el de las etiquetas v1.1 (informe2/v11_respaldo/).
 
-SALIDAS: datos/mapa_texto_mangrove.tif (1 = manglar según el texto), texto_2025_resumen.csv
+SALIDAS: datos/mapa_texto_mangrove.tif (1 = manglar según el texto), texto_2025_resumen_<indicación>.csv, junto al script
 USO: python 16_texto_langsam.py [--prompt mangrove] [--umbral 0.24]
 """
 import importlib.util
@@ -91,12 +94,16 @@ def main():
     e = pd.read_csv(MUESTRA / "etiquetas_2025.csv")[["id", "lon", "lat", "clase_final"]]
     x, y = Transformer.from_crs(4326, 9377, always_xy=True).transform(e.lon.values, e.lat.values); fil, col = rowcol(trf, x, y)
     fil = np.clip(fil, 0, px.shape[0] - 1); col = np.clip(col, 0, px.shape[1] - 1)
-    ref = e.clase_final.str.startswith("manglar").to_numpy(); pt = mapa[fil, col] == 1; pp = np.isin(px[fil, col], [3, 4])
+    # etiquetas y prediccion del pixel salen del mismo archivo OOF, para que la version de etiquetas sea la de la corrida
+    oof = pd.read_csv(Path(os.environ.get("CGSM_PIXEL_OOF", AQUI / "pixel_2025_oof.csv")))[["id", "clase_final", "oof_s2_mas_alphaearth"]]
+    oof = e[["id"]].merge(oof, on="id", how="left", validate="1:1")
+    assert oof.oof_s2_mas_alphaearth.notna().all() and len(oof) == len(e), "el OOF no cubre los puntos de la muestra"
+    ref = oof.clase_final.str.startswith("manglar").to_numpy(); pt = mapa[fil, col] == 1; pp = oof.oof_s2_mas_alphaearth.str.startswith("manglar").to_numpy()
     res = dict(prompt=PROMPT, umbral=UMBRAL, n=len(e), prevalencia_manglar=round(float(ref.mean()), 3),
                f1_texto=round(f1_score(ref, pt), 3), precision_texto=round(precision_score(ref, pt), 3), recall_texto=round(recall_score(ref, pt), 3),
                f1_pixel_manglar=round(f1_score(ref, pp), 3), precision_pixel=round(precision_score(ref, pp), 3), recall_pixel=round(recall_score(ref, pp), 3), area_texto_ha=round(float((mapa == 1).sum() * 0.01)))
     aoi = gpd.read_file(AQUI.parent.parent / "AVANCE TESIS" / "AOI" / "AOI_tesis_CGSM_v1.geojson").to_crs(4326)
-    refs = {"INVEMAR_25k": gpd.read_file("C:/LINA/UNAL 2626-1/PROG_SIG/Docker_1/proyecto-cgsm/data/validation/invemar_manglar_25k.geojson").to_crs(9377),
+    refs = {"INVEMAR_25k": gpd.read_file(Path(os.environ.get("CGSM_INVEMAR_GEOJSON", AQUI.parent.parent / "PROG_SIG" / "Docker_1" / "proyecto-cgsm" / "data" / "validation" / "invemar_manglar_25k.geojson"))).to_crs(9377),
             "GMW_2020": gpd.read_file("zip://" + str(AQUI.parent.parent / "AVANCE TESIS" / "PROYECTO" / "gmw_v3_2020_vec.zip"), bbox=tuple(aoi.total_bounds)).to_crs(9377)}
     rasters = {rn: features.rasterize(((g, 1) for g in rg.geometry), out_shape=px.shape, transform=trf, fill=0, dtype="uint8").astype(bool) & dom for rn, rg in refs.items()}
     ru = np.logical_or.reduce(list(rasters.values())); corr = (distance_transform_edt(~ru) * 10 <= 1000) & dom

@@ -43,6 +43,15 @@ spec2 = importlib.util.spec_from_file_location("ablacion", MUESTRA / "40_ablacio
 abl = importlib.util.module_from_spec(spec2); spec2.loader.exec_module(abl)
 F_S2 = v01.F_S2; COLS = F_S2 + F_AE
 CLASES = ["agua", "humedal_herbaceo", "manglar_degradado", "manglar_intacto", "otro", "vegetacion_flotante"]
+MANGLAR = [3, 4]                     # codigos del manglar delimitado (intacto + degradado)
+BASE, MAPAS = AQUI, DATOS
+# INFORME2_LEYENDA=5: lectura principal en cinco clases (PLAN, desviacion del 2026-11-18). Etiquetas v1.1 con humedal y
+# degradado unidos en "abierto"; mapas en datos/cinco_clases/; el manglar delimitado es solo el intacto; tablas en cinco_clases/
+if os.environ.get("INFORME2_LEYENDA") == "5":
+    CLASES = ["abierto", "agua", "manglar_intacto", "otro", "vegetacion_flotante"]
+    MANGLAR = [CLASES.index("manglar_intacto") + 1]
+    BASE, MAPAS = AQUI / "cinco_clases", DATOS / "cinco_clases"
+    MAPAS.mkdir(exist_ok=True)
 
 
 # ------------------------------------------------------------------ A. mapas por pixel
@@ -71,7 +80,8 @@ def mapas():
     from pyproj import CRS, Transformer
     from scipy.spatial import cKDTree
     ee.Initialize(project="basic-buttress-338101")
-    d = pd.read_csv(AQUI / "variables_2025_puntos.csv")
+    d = pd.read_csv(BASE / "variables_2025_puntos.csv"); print("etiquetas:", BASE / "variables_2025_puntos.csv", sorted(d.clase_final.unique()), flush=True)
+    assert set(d.clase_final) == set(CLASES), "las etiquetas no coinciden con CLASES"
     for c in COLS:
         if d[c].isna().any(): d[c] = d[c].fillna(d.groupby("clase_final")[c].transform("median"))
     d["clase_num"] = d.clase_final.map({c: i + 1 for i, c in enumerate(CLASES)})
@@ -92,7 +102,7 @@ def mapas():
         tr_ &= cKDTree(XY[te]).query(XY)[0] >= 2600
         tareas.append(("mapa_pixel_2025_k%d.tif" % k, d[tr_]))
     for nombre, sub in tareas:
-        out = DATOS / nombre
+        out = MAPAS / nombre
         if out.exists():
             with rasterio.open(out, "r+") as r:
                 r.crs = rasterio.crs.CRS.from_epsg(9377)
@@ -121,12 +131,13 @@ def voto(segmentadores):
     from rasterio.transform import rowcol
     from pyproj import Transformer
     from sklearn.metrics import f1_score
-    d = pd.read_csv(AQUI / "variables_2025_puntos.csv"); pix = pd.read_csv(AQUI / "pixel_2025_oof.csv")
-    with rasterio.open(DATOS / "mapa_pixel_2025.tif") as src:
+    d = pd.read_csv(BASE / "variables_2025_puntos.csv"); pix = pd.read_csv(BASE / "pixel_2025_oof.csv")
+    assert (pix.id.to_numpy() == d.id.to_numpy()).all() and (pix.clase_final.to_numpy() == d.clase_final.to_numpy()).all(), "píxel y etiquetas no coinciden"
+    with rasterio.open(MAPAS / "mapa_pixel_2025.tif") as src:
         trf = src.transform
     x, y = Transformer.from_crs(4326, 9377, always_xy=True).transform(d.lon.values, d.lat.values)
     fil, col = rowcol(trf, x, y); fil = np.clip(fil, 0, 6021); col = np.clip(col, 0, 7149)
-    mapas_k = {k: rasterio.open(DATOS / ("mapa_pixel_2025_k%d.tif" % k)).read(1) for k in sorted(d.pliegue.unique())}
+    mapas_k = {k: rasterio.open(MAPAS / ("mapa_pixel_2025_k%d.tif" % k)).read(1) for k in sorted(d.pliegue.unique())}
     y_ref, bloques = d.clase_final.to_numpy(), d.bloque12.to_numpy(); rng = np.random.default_rng(abl.SEMILLA)
     res, pr, bor = [], [], []
     for segn in segmentadores:
@@ -143,10 +154,10 @@ def voto(segmentadores):
             clase = np.where(sid > 0, moda[sid], mk[fil[te], col[te]])          # sin segmento: decision por pixel del mismo mapa
             pred[te] = np.array([CLASES[c - 1] if c > 0 else "sin dato" for c in clase], dtype=object)
         # mapa de voto con el modelo completo, para la delimitacion
-        with rasterio.open(DATOS / "mapa_pixel_2025.tif") as src:
+        with rasterio.open(MAPAS / "mapa_pixel_2025.tif") as src:
             completo = src.read(1); prof = src.profile
         moda = moda_por_segmento(seg, completo); vmap = np.where(seg > 0, moda[seg], completo).astype("uint8")
-        with rasterio.open(DATOS / ("mapa_voto_%s.tif" % segn), "w", **prof) as dst:
+        with rasterio.open(MAPAS / ("mapa_voto_%s.tif" % segn), "w", **prof) as dst:
             dst.write(vmap, 1)
         por_pl = [abl.macro(y_ref[d.pliegue == k], pred[d.pliegue == k], CLASES) for k in sorted(d.pliegue.unique())]
         res.append(dict(segmentador=segn, brazo="voto_mayoria_union", macro_f1_oof=round(abl.macro(y_ref, pred, CLASES), 3), min_pliegue=round(min(por_pl), 3), max_pliegue=round(max(por_pl), 3), exactitud=round(float((pred == y_ref).mean()), 3),
@@ -157,7 +168,7 @@ def voto(segmentadores):
         for grupo, m in (("borde", (d.borde_final == "si").to_numpy()), ("interior", (d.borde_final == "no").to_numpy())):
             bor.append(dict(segmentador=segn, grupo=grupo, n=int(m.sum()), macro_f1_pixel=round(abl.macro(y_ref[m], pp[m], CLASES), 3), macro_f1_voto=round(abl.macro(y_ref[m], pred[m], CLASES), 3)))
         print("%-14s voto OOF macro-F1 %.3f (pliegues %.3f a %.3f) | voto − pixel %+.3f, p %.3f" % (segn, res[-1]["macro_f1_oof"], min(por_pl), max(por_pl), obs, pv), flush=True)
-    pd.DataFrame(res).to_csv(AQUI / "voto_2025_resumen.csv", index=False); pd.DataFrame(pr).to_csv(AQUI / "voto_2025_pruebas.csv", index=False); pd.DataFrame(bor).to_csv(AQUI / "voto_2025_bordes.csv", index=False)
+    pd.DataFrame(res).to_csv(BASE / "voto_2025_resumen.csv", index=False); pd.DataFrame(pr).to_csv(BASE / "voto_2025_pruebas.csv", index=False); pd.DataFrame(bor).to_csv(BASE / "voto_2025_bordes.csv", index=False)
 
 
 # ------------------------------------------------------------------ C. delimitacion frente a GMW 2020
@@ -171,11 +182,11 @@ def delimitacion(segmentadores):
     import geopandas as gpd, rasterio
     from rasterio import features
     from scipy.ndimage import distance_transform_edt, binary_erosion
-    with rasterio.open(DATOS / "mapa_pixel_2025.tif") as src:
+    with rasterio.open(MAPAS / "mapa_pixel_2025.tif") as src:
         pixel = src.read(1); trf = src.transform; shp = pixel.shape; dom = pixel > 0
     aoi = gpd.read_file(AQUI.parent.parent / "AVANCE TESIS" / "AOI" / "AOI_tesis_CGSM_v1.geojson").to_crs(4326)
     refs = {}
-    inv = Path("C:/LINA/UNAL 2626-1/PROG_SIG/Docker_1/proyecto-cgsm/data/validation/invemar_manglar_25k.geojson")
+    inv = Path(os.environ.get("CGSM_INVEMAR_GEOJSON", AQUI.parent.parent / "PROG_SIG" / "Docker_1" / "proyecto-cgsm" / "data" / "validation" / "invemar_manglar_25k.geojson"))
     if inv.exists():
         refs["INVEMAR_25k"] = gpd.read_file(inv).to_crs(9377)
     gmw_zip = AQUI.parent.parent / "AVANCE TESIS" / "PROYECTO" / "gmw_v3_2020_vec.zip"
@@ -190,11 +201,11 @@ def delimitacion(segmentadores):
     filas = []
     for rn, ref_r in rasters.items():
         bg = borde(ref_r); dg = distance_transform_edt(~bg) * 10
-        for nombre, f in [("pixel", DATOS / "mapa_pixel_2025.tif")] + [(s, DATOS / ("mapa_voto_%s.tif" % s)) for s in segmentadores]:
+        for nombre, f in [("pixel", MAPAS / "mapa_pixel_2025.tif")] + [(s, MAPAS / ("mapa_voto_%s.tif" % s)) for s in segmentadores]:
             if not f.exists(): continue
             with rasterio.open(f) as src:
                 mp = src.read(1)
-            man_dom = np.isin(mp, [3, 4]) & dom
+            man_dom = np.isin(mp, MANGLAR) & dom
             man = man_dom & corredor
             inter, union = (man & ref_r).sum(), (man | ref_r).sum()
             inter_d, union_d = (man_dom & ref_r).sum(), (man_dom | ref_r).sum()
@@ -206,7 +217,7 @@ def delimitacion(segmentadores):
                               dist_media_mapa_a_ref_m=round(float(dg[bm].mean()), 1), dist_media_ref_a_mapa_m=round(float(dm[bg].mean()), 1),
                               mediana_mapa_a_ref_m=round(float(np.median(dg[bm])), 1), mediana_ref_a_mapa_m=round(float(np.median(dm[bg])), 1)))
             print(filas[-1], flush=True)
-    pd.DataFrame(filas).to_csv(AQUI / "delimitacion_2025.csv", index=False)
+    pd.DataFrame(filas).to_csv(BASE / "delimitacion_2025.csv", index=False)
 
 
 if __name__ == "__main__":

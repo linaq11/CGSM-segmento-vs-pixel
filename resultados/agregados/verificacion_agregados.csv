@@ -1,0 +1,112 @@
+grupo,cifra,manuscrito,calculado,decimales,estado,fuente
+G1,objetos felz_025ha,,820021.0,0.0,informativa,datos/segmentos_felz_025ha.tif
+G1,objetos felz_1ha,,159027.0,0.0,informativa,datos/segmentos_felz_1ha.tif
+G1,objetos felz_ae_025ha,,1002575.0,0.0,informativa,datos/segmentos_felz_ae_025ha.tif
+G1,objetos sam,1808.0,1808.0,0.0,ok,datos/segmentos_sam.tif
+G1,objetos sam_fino,6962.0,6962.0,0.0,ok,datos/segmentos_sam_fino.tif
+G1,objetos slic,1712.0,1712.0,0.0,ok,datos/segmentos_slic.tif
+G1,objetos slic_025ha,821468.0,821468.0,0.0,ok,datos/segmentos_slic_025ha.tif
+G1,objetos slic_16ha,13554.0,13554.0,0.0,ok,datos/segmentos_slic_16ha.tif
+G1,objetos slic_4ha,51425.0,51425.0,0.0,ok,datos/segmentos_slic_4ha.tif
+G1,objetos slic_fino,204223.0,204223.0,0.0,ok,datos/segmentos_slic_fino.tif
+G1,"mediana de superficie Felzenszwalb 0,25 ha (ha)",0.21,0.21,2.0,ok,datos/segmentos_felz_025ha.tif
+G1,mediana de superficie Felzenszwalb 1 ha (ha),1.08,1.08,2.0,ok,datos/segmentos_felz_1ha.tif
+G1,"Figura 4 panel a (sam), objetos en la ventana",25.0,25.0,0.0,ok,datos/segmentos_sam.tif
+G1,"Figura 4 panel b (sam_fino), objetos en la ventana",76.0,76.0,0.0,ok,datos/segmentos_sam_fino.tif
+G1,"Figura 4 panel c (slic_16ha), objetos en la ventana",81.0,81.0,0.0,ok,datos/segmentos_slic_16ha.tif
+G1,"Figura 4 panel d (slic_4ha), objetos en la ventana",256.0,256.0,0.0,ok,datos/segmentos_slic_4ha.tif
+G1,"Figura 4 panel e (slic_fino), objetos en la ventana",961.0,961.0,0.0,ok,datos/segmentos_slic_fino.tif
+G1,"Figura 4 panel f (slic_025ha), objetos en la ventana",3660.0,3660.0,0.0,ok,datos/segmentos_slic_025ha.tif
+G1,varianza explicada por 3 componentes de AlphaEarth (%),74.0,74.437427,0.0,ok,alphaearth_pool_2025.csv
+G1,SAM grueso: teselas,116.0,,,no_reproducida,estadística de ejecución impresa en consola por 02_segmentar.py; no hay registro en disco y rehacerla exige correr SAM ViT-H
+G1,SAM grueso: máscaras,6483.0,,,no_reproducida,estadística de ejecución impresa en consola por 02_segmentar.py; no hay registro en disco y rehacerla exige correr SAM ViT-H
+G1,SAM grueso: fusiones,3727.0,,,no_reproducida,estadística de ejecución impresa en consola por 02_segmentar.py; no hay registro en disco y rehacerla exige correr SAM ViT-H
+G1,SAM grueso: minutos,17.0,,,no_reproducida,estadística de ejecución impresa en consola por 02_segmentar.py; no hay registro en disco y rehacerla exige correr SAM ViT-H
+G1,SAM fino: teselas,407.0,,,no_reproducida,estadística de ejecución impresa en consola por 02_segmentar.py; no hay registro en disco y rehacerla exige correr SAM ViT-H
+G1,SAM fino: máscaras,26945.0,,,no_reproducida,estadística de ejecución impresa en consola por 02_segmentar.py; no hay registro en disco y rehacerla exige correr SAM ViT-H
+G1,SAM fino: fusiones,16029.0,,,no_reproducida,estadística de ejecución impresa en consola por 02_segmentar.py; no hay registro en disco y rehacerla exige correr SAM ViT-H
+G1,SAM fino: minutos,130.0,,,no_reproducida,estadística de ejecución impresa en consola por 02_segmentar.py; no hay registro en disco y rehacerla exige correr SAM ViT-H
+G2,INVEMAR en el área de estudio (km²),319.0,319.0525,0.0,ok,INVEMAR rasterizado sobre la malla del mapa
+G2,GMW 2020 en el área de estudio (km²),415.0,414.9827,0.0,ok,GMW rasterizado sobre la malla del mapa
+G2,INVEMAR ∩ GMW (km²),248.0,248.0866,0.0,ok,INVEMAR y GMW rasterizados
+G2,Jaccard INVEMAR frente a GMW,0.51,0.51052,2.0,ok,INVEMAR y GMW rasterizados
+G2,puntos de manglar (total),262.0,262.0,0.0,ok,variables_2025_puntos.csv v1.1
+G2,"puntos de manglar fuera de INVEMAR (de 262), celda de 10 m",163.0,163.0,0.0,ok,variables v1.1 + INVEMAR rasterizado (como 06_mapas)
+G2,"puntos de otras clases dentro de INVEMAR (de 458), celda de 10 m",2.0,2.0,0.0,ok,variables v1.1 + INVEMAR rasterizado
+G2,"puntos de manglar fuera de INVEMAR, punto en polígono (contraste)",,160.0,0.0,informativa,variables v1.1 + polígonos INVEMAR
+G2,"puntos de otras clases dentro de INVEMAR, punto en polígono (contraste)",,4.0,0.0,informativa,variables v1.1 + polígonos INVEMAR
+G2,puntos de otras clases fuera del corredor,116.0,116.0,0.0,ok,variables v1.1 + corredor de 1 km
+G2,"de esos, manglar en el mapa por píxel v1.1 (modelo completo)",0.0,0.0,0.0,ok,datos/v11_mapas/mapa_pixel_2025.tif
+G2,"de esos, manglar en la predicción fuera de pliegue (unión)",,11.0,0.0,informativa,v11_respaldo/pixel_2025_oof.csv
+G2,puntos de manglar a más de 1 km de ambas referencias,19.0,19.0,0.0,ok,puntos_manglar_revisar.csv
+G2,confirmados en la revisión visual,17.0,17.0,0.0,ok,revision_puntos_20261019.csv
+G2,reclasificados como otro,2.0,2.0,0.0,ok,revision_puntos_20261019.csv
+G3,"Tabla 4, Mapa: humedal herbáceo, n",40.0,40.0,0.0,ok,puntos_dirigidos_2026-10_etiquetados.csv
+G3,"Tabla 4, Mapa: humedal herbáceo, manglar_intacto",4.0,4.0,0.0,ok,puntos_dirigidos_2026-10_etiquetados.csv
+G3,"Tabla 4, Mapa: humedal herbáceo, manglar_degradado",7.0,7.0,0.0,ok,puntos_dirigidos_2026-10_etiquetados.csv
+G3,"Tabla 4, Mapa: humedal herbáceo, humedal_herbaceo",20.0,20.0,0.0,ok,puntos_dirigidos_2026-10_etiquetados.csv
+G3,"Tabla 4, Mapa: humedal herbáceo, otro",4.0,4.0,0.0,ok,puntos_dirigidos_2026-10_etiquetados.csv
+G3,"Tabla 4, Mapa: humedal herbáceo, vegetacion_flotante",2.0,2.0,0.0,ok,puntos_dirigidos_2026-10_etiquetados.csv
+G3,"Tabla 4, Mapa: humedal herbáceo, agua",3.0,3.0,0.0,ok,puntos_dirigidos_2026-10_etiquetados.csv
+G3,"Tabla 4, Mapa: manglar a más de, n",60.0,60.0,0.0,ok,puntos_dirigidos_2026-10_etiquetados.csv
+G3,"Tabla 4, Mapa: manglar a más de, manglar_intacto",17.0,17.0,0.0,ok,puntos_dirigidos_2026-10_etiquetados.csv
+G3,"Tabla 4, Mapa: manglar a más de, manglar_degradado",9.0,9.0,0.0,ok,puntos_dirigidos_2026-10_etiquetados.csv
+G3,"Tabla 4, Mapa: manglar a más de, humedal_herbaceo",20.0,20.0,0.0,ok,puntos_dirigidos_2026-10_etiquetados.csv
+G3,"Tabla 4, Mapa: manglar a más de, otro",10.0,10.0,0.0,ok,puntos_dirigidos_2026-10_etiquetados.csv
+G3,"Tabla 4, Mapa: manglar a más de, vegetacion_flotante",4.0,4.0,0.0,ok,puntos_dirigidos_2026-10_etiquetados.csv
+G3,"Tabla 4, Mapa: manglar a más de, agua",0.0,0.0,0.0,ok,puntos_dirigidos_2026-10_etiquetados.csv
+G3,manglar en el estrato fuera del corredor (de 60),26.0,26.0,0.0,ok,dirigidos
+G3,porcentaje (%),43.0,43.333333,0.0,ok,dirigidos
+G3,IC Wilson inferior (%),32.0,31.572397,0.0,ok,dirigidos
+G3,IC Wilson superior (%),56.0,55.896561,0.0,ok,dirigidos
+G3,otras coberturas en ese estrato (%),57.0,56.666667,0.0,ok,dirigidos
+G3,píxel OOF sobre 820 puntos: aciertos en los 100 dirigidos,38.0,,,no_reproducida,"requiere el OOF v1.1 de 820 puntos, que no está en disco: informe2_ampliada/pixel_2025_oof.csv es la corrida v1.3 (89,6 % de etiquetas iguales a v1.1; da 35 aciertos con la unión). La cifra solo consta en resultados_informe2.md, línea 219"
+G3,humedales de referencia predichos como humedal,18.0,,,no_reproducida,"requiere el OOF v1.1 de 820 puntos, que no está en disco: informe2_ampliada/pixel_2025_oof.csv es la corrida v1.3 (89,6 % de etiquetas iguales a v1.1; da 35 aciertos con la unión). La cifra solo consta en resultados_informe2.md, línea 219"
+G3,humedales de referencia predichos como degradado,17.0,,,no_reproducida,"requiere el OOF v1.1 de 820 puntos, que no está en disco: informe2_ampliada/pixel_2025_oof.csv es la corrida v1.3 (89,6 % de etiquetas iguales a v1.1; da 35 aciertos con la unión). La cifra solo consta en resultados_informe2.md, línea 219"
+G4,puntos con fracción de copa,436.0,436.0,0.0,ok,fraccion_copa_resultado_20261022.csv
+G4,humedal sin copa (%),58.0,58.4,0.0,ok,fraccion_copa
+G4,degradado sin copa (%),58.0,58.0,0.0,ok,fraccion_copa
+G4,humedal con copa 1 a 20 % (%),37.0,37.2,0.0,ok,fraccion_copa
+G4,degradado con copa 1 a 20 % (%),32.0,32.1,0.0,ok,fraccion_copa
+G4,humedal con troncos muertos (%),65.0,64.6,0.0,ok,fraccion_copa
+G4,degradado con troncos muertos (%),79.0,78.6,0.0,ok,fraccion_copa
+G5,"puntos modificados por v1.3, seis clases",79.0,79.0,0.0,ok,etiquetas_2025.csv (clase_final frente a clase_final_v11)
+G5,"puntos modificados por v1.3, cinco clases",57.0,57.0,0.0,ok,etiquetas_2025.csv
+G5,lote de repetibilidad: humedales,14.0,,,no_reproducida,"composición fijada en el diseño, publicada en protocolos/PROTOCOLO_repetibilidad.md (punto 2); recontarla exige abrir la clave cegada del lote, que AVANCE TESIS/CONDICION/PREREGISTRO_clase_latente.md prohíbe abrir"
+G5,lote de repetibilidad: degradados,14.0,,,no_reproducida,"composición fijada en el diseño, publicada en protocolos/PROTOCOLO_repetibilidad.md (punto 2); recontarla exige abrir la clave cegada del lote, que AVANCE TESIS/CONDICION/PREREGISTRO_clase_latente.md prohíbe abrir"
+G5,lote de repetibilidad: intactos,12.0,,,no_reproducida,"composición fijada en el diseño, publicada en protocolos/PROTOCOLO_repetibilidad.md (punto 2); recontarla exige abrir la clave cegada del lote, que AVANCE TESIS/CONDICION/PREREGISTRO_clase_latente.md prohíbe abrir"
+G6,degradados identificados por el píxel (unión) de 111,60.0,60.0,0.0,ok,v11_respaldo/pixel_2025_oof.csv
+G6,"F1 binario de manglar del píxel (unión), Tabla C2",0.796,0.796,3.0,ok,v11_respaldo/pixel_2025_oof.csv
+G6,"F1 binario de manglar del píxel (unión), prosa",0.8,0.796,2.0,ok,v11_respaldo/pixel_2025_oof.csv
+G7,"mediana NDVI 1984-1990, manglar_degradado",0.32,0.322,2.0,ok,landsat_historia_puntos.csv + etiquetas v1.1
+G7,"mediana NDVI 2021-2025, manglar_degradado",0.59,0.593,2.0,ok,landsat_historia_puntos.csv + etiquetas v1.1
+G7,"mediana NDVI 1984-1990, humedal_herbaceo",0.58,0.581,2.0,ok,landsat_historia_puntos.csv + etiquetas v1.1
+G7,"mediana NDVI 2021-2025, humedal_herbaceo",0.66,0.656,2.0,ok,landsat_historia_puntos.csv + etiquetas v1.1
+G7,"mediana NDVI 1984-1990, manglar_intacto",0.64,0.638,2.0,ok,landsat_historia_puntos.csv + etiquetas v1.1
+G7,"mediana NDVI 2021-2025, manglar_intacto",0.78,0.783,2.0,ok,landsat_historia_puntos.csv + etiquetas v1.1
+G7,mediana de observaciones por punto en 1984-1990,14.0,14.0,0.0,ok,landsat_historia_puntos.csv
+G7,puntos con historia,880.0,880.0,0.0,ok,landsat_historia_puntos.csv
+G8,puntos evaluados con referencia débil,591.0,591.0,0.0,ok,v11_respaldo/cambio_2025_puntos.csv
+G8,"cambio en mapa y referencia, objeto",56.0,56.0,0.0,ok,cambio_2025_puntos v1.1
+G8,"ambas fechas correctas, objeto",19.0,19.0,0.0,ok,cambio_2025_puntos v1.1
+G8,"cambio en mapa y referencia, píxel",54.0,54.0,0.0,ok,cambio_2025_puntos v1.1
+G8,"ambas fechas correctas, píxel",23.0,23.0,0.0,ok,cambio_2025_puntos v1.1
+G8,Figura C2: cambio por píxel (% de la ventana),25.5,25.546926,1.0,ok,mapas 2021/2025 + Felzenszwalb 1 ha
+G8,Figura C2: cambio por objeto (% de la ventana),22.7,22.658823,1.0,ok,mapas 2021/2025 + Felzenszwalb 1 ha
+G9,"mediana de área, máscara de mayor puntaje (ha)",4659.0,4658.575,0.0,ok,datos/sam_puntos_mascaras_w1024.npz
+G9,"mediana de área, máscara de menor tamaño (ha)",100.0,99.785,0.0,ok,datos/sam_puntos_mascaras_w1024.npz
+G9,SAM por texto: fracción del área clasificada como manglar (%),92.0,92.293754,0.0,ok,datos/mapa_texto_mangrove.tif
+G10,mediana de meses nocturnos por punto,8.0,8.0,0.0,ok,ecostress_2025_puntos.csv
+G11,diferencia mínima detectable (macro-F1),0.016,0.01632,3.0,ok,"dmd_2025.csv, interpolación a potencia 0,80"
+G11,parches de 512 píxeles (redes a 3 m),771.0,771.0,0.0,ok,gdl_replica/datos_cgsm/parches.csv
+G11,cobertura válida del mosaico PlanetScope (%),40.0,40.4,0.0,ok,protocolos/PREREGISTRO_redes_3m.md
+G11,"puntos con parche incompleto, imputados (de 720)",42.0,42.0,0.0,ok,ssl_replica/cgsm/datos_cgsm/puntos.csv
+G11,grupos de la tarea pretextual,20.0,20.0,0.0,ok,"10_parches_cgsm.py, K_GRUPOS"
+G11,"ben-ge-800, exactitud media con preentrenamiento",0.622,0.622,3.0,ok,protocolos/PREREGISTRO_ssl_replica.md
+G11,"ben-ge-800, exactitud media con inicialización aleatoria",0.486,0.486,3.0,ok,protocolos/PREREGISTRO_ssl_replica.md
+G11,DeepLab: teselas por pliegue,371.0,371.0,0.0,ok,"resultados_informe2.md, línea 36"
+G11,DeepLab: ha de etiquetas de referencia por pliegue,131.0,131.0,0.0,ok,"resultados_informe2.md, línea 43"
+G11,DeepLab: unos cinco minutos de entrenamiento por red,5.0,,,no_reproducida,"tiempo de ejecución; solo en AVANCE TESIS/BITACORA.md línea 466, que dice 'unos 5 minutos por pliegue', no por red"
+G12,EMIT: aumento del F1 de manglar_degradado con la unión (desde F1 a 3 decimales),0.049,0.05,3.0,DISCREPA,resultados/emit/emit_contrastes_v11.csv
+G12,EMIT: aumento del F1 de humedal_herbaceo con la unión (desde F1 a 3 decimales),0.04,0.041,3.0,DISCREPA,resultados/emit/emit_contrastes_v11.csv
+G12,"EMIT: aumentos 0,049 y 0,040 a partir de F1 sin redondear",,,,no_reproducida,"emit_contrastes_v11.csv guarda F1 a 3 decimales y 02_emit_contrastes.py no guarda las predicciones fuera de pliegue; con los valores redondeados la resta da 0,050 y 0,041"

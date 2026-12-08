@@ -1,0 +1,3 @@
+contraste,dif_macro_f1,p_permutacion_bloques,mcnemar_b,mcnemar_c,p_mcnemar
+pixel_mas_slic025_medias_mas_s1 − pixel_mas_slic025_medias,0.004,0.43,24,21,0.766
+pixel_mas_slic025_completo_mas_s1 − pixel_mas_slic025_completo,-0.008,0.5035,18,22,0.6358

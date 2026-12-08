@@ -1,0 +1,25 @@
+version,n,contraste,dif_mediana,p2_5,p97_5,frac_rep_positiva,rep_mediana,dif_rep_mediana,p_permutacion_bloques
+v11,25,alphaearth − s2_multitemporal,0.0,-0.046,0.064,0.5,,,
+v11,25,s2_mas_alphaearth − s2_multitemporal,0.01,-0.023,0.043,0.75,,,
+v11,50,alphaearth − s2_multitemporal,0.008,-0.024,0.052,0.6,17.0,0.012,0.5685
+v11,50,s2_mas_alphaearth − s2_multitemporal,0.025,-0.009,0.052,0.85,2.0,0.025,0.3145
+v11,100,alphaearth − s2_multitemporal,0.01,-0.044,0.05,0.65,15.0,0.012,0.4705
+v11,100,s2_mas_alphaearth − s2_multitemporal,0.02,-0.012,0.049,0.75,1.0,0.023,0.454
+v11,200,alphaearth − s2_multitemporal,0.025,-0.007,0.062,0.85,12.0,0.027,0.394
+v11,200,s2_mas_alphaearth − s2_multitemporal,0.041,0.015,0.061,1.0,0.0,0.042,0.012
+v11,400,alphaearth − s2_multitemporal,0.021,-0.002,0.049,0.95,,,
+v11,400,s2_mas_alphaearth − s2_multitemporal,0.032,0.006,0.06,1.0,,,
+v11,todo,alphaearth − s2_multitemporal,0.018,0.002,0.034,0.95,15.0,0.019,0.366
+v11,todo,s2_mas_alphaearth − s2_multitemporal,0.023,0.012,0.033,1.0,2.0,0.023,0.17
+v13,25,alphaearth − s2_multitemporal,-0.001,-0.051,0.057,0.5,,,
+v13,25,s2_mas_alphaearth − s2_multitemporal,0.011,-0.028,0.054,0.7,,,
+v13,50,alphaearth − s2_multitemporal,0.005,-0.026,0.051,0.6,5.0,0.006,0.792
+v13,50,s2_mas_alphaearth − s2_multitemporal,0.014,-0.009,0.061,0.85,16.0,0.014,0.462
+v13,100,alphaearth − s2_multitemporal,-0.001,-0.023,0.047,0.45,10.0,-0.0,0.9985
+v13,100,s2_mas_alphaearth − s2_multitemporal,0.019,-0.013,0.052,0.75,2.0,0.021,0.476
+v13,200,alphaearth − s2_multitemporal,0.02,-0.018,0.085,0.85,14.0,0.02,0.57
+v13,200,s2_mas_alphaearth − s2_multitemporal,0.029,-0.003,0.073,0.95,14.0,0.03,0.3115
+v13,400,alphaearth − s2_multitemporal,0.033,-0.002,0.066,0.95,,,
+v13,400,s2_mas_alphaearth − s2_multitemporal,0.033,0.004,0.057,0.95,,,
+v13,todo,alphaearth − s2_multitemporal,0.049,0.026,0.066,1.0,2.0,0.05,0.0115
+v13,todo,s2_mas_alphaearth − s2_multitemporal,0.04,0.024,0.053,1.0,0.0,0.04,0.03

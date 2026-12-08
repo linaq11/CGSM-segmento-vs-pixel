@@ -1,0 +1,16 @@
+clase_v11,clase_v13,n
+TOTAL seis clases,,79
+TOTAL cinco clases,,57
+humedal_herbaceo,agua,7
+humedal_herbaceo,manglar_degradado,10
+humedal_herbaceo,otro,4
+humedal_herbaceo,vegetacion_flotante,15
+manglar_degradado,agua,4
+manglar_degradado,humedal_herbaceo,12
+manglar_degradado,vegetacion_flotante,2
+otro,humedal_herbaceo,2
+otro,manglar_intacto,1
+vegetacion_flotante,agua,13
+vegetacion_flotante,humedal_herbaceo,3
+vegetacion_flotante,manglar_degradado,4
+vegetacion_flotante,manglar_intacto,2

@@ -1,0 +1,115 @@
+{
+ "n": 406,
+ "n_por_clase": {
+  "manglar_intacto": 168,
+  "manglar_degradado": 124,
+  "humedal_herbaceo": 114
+ },
+ "bandas_emit": 238,
+ "E1_por_pliegue": {
+  "1": {
+   "EMIT": 0.403,
+   "S2_60m": 0.495,
+   "union": 0.462
+  },
+  "2": {
+   "EMIT": 0.525,
+   "S2_60m": 0.628,
+   "union": 0.555
+  },
+  "3": {
+   "EMIT": 0.477,
+   "S2_60m": 0.418,
+   "union": 0.554
+  },
+  "4": {
+   "EMIT": 0.525,
+   "S2_60m": 0.499,
+   "union": 0.539
+  },
+  "5": {
+   "EMIT": 0.476,
+   "S2_60m": 0.473,
+   "union": 0.535
+  }
+ },
+ "E2": {
+  "CAI: manglar_degradado vs manglar_intacto": {
+   "auc": 0.684,
+   "ic": [
+    0.619,
+    0.749
+   ],
+   "p_perm_bloques": 0.0,
+   "direccion": "manglar_degradado mayor",
+   "n": 292
+  },
+  "CAI: manglar_degradado vs humedal_herbaceo": {
+   "auc": 0.563,
+   "ic": [
+    0.492,
+    0.633
+   ],
+   "p_perm_bloques": 0.2975,
+   "direccion": "manglar_degradado mayor",
+   "n": 238
+  },
+  "NDLI: manglar_degradado vs manglar_intacto": {
+   "auc": 0.185,
+   "ic": [
+    0.137,
+    0.235
+   ],
+   "p_perm_bloques": 0.0,
+   "direccion": "manglar_intacto mayor",
+   "n": 292
+  },
+  "NDLI: manglar_degradado vs humedal_herbaceo": {
+   "auc": 0.451,
+   "ic": [
+    0.379,
+    0.524
+   ],
+   "p_perm_bloques": 0.6195,
+   "direccion": "humedal_herbaceo mayor",
+   "n": 238
+  },
+  "borde_rojo_nm: manglar_degradado vs manglar_intacto": {
+   "auc": 0.43,
+   "ic": [
+    0.381,
+    0.48
+   ],
+   "p_perm_bloques": 0.0045,
+   "direccion": "manglar_intacto mayor",
+   "n": 292
+  },
+  "borde_rojo_nm: manglar_degradado vs humedal_herbaceo": {
+   "auc": 0.482,
+   "ic": [
+    0.422,
+    0.542
+   ],
+   "p_perm_bloques": 0.6115,
+   "direccion": "humedal_herbaceo mayor",
+   "n": 238
+  }
+ },
+ "medianas_indices_por_clase": {
+  "manglar_intacto": {
+   "CAI": -0.0009,
+   "NDLI": 0.0378,
+   "borde_rojo_nm": 715.8409
+  },
+  "manglar_degradado": {
+   "CAI": 0.0007,
+   "NDLI": 0.0251,
+   "borde_rojo_nm": 715.8409
+  },
+  "humedal_herbaceo": {
+   "CAI": 0.0,
+   "NDLI": 0.0282,
+   "borde_rojo_nm": 715.8409
+  }
+ }
+}

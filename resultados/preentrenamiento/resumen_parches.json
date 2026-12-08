@@ -1,0 +1,44 @@
+{
+ "celdas_validas": 34863,
+ "celdas_reserva": 5203,
+ "k1": {
+  "celdas": 24356,
+  "reservadas": 2409,
+  "grupo_min": 793,
+  "grupo_max": 1543,
+  "puntos_prueba": 142,
+  "dist_min_celda_prueba_m": 2600.3
+ },
+ "k2": {
+  "celdas": 18811,
+  "reservadas": 1901,
+  "grupo_min": 132,
+  "grupo_max": 1351,
+  "puntos_prueba": 144,
+  "dist_min_celda_prueba_m": 2601.4
+ },
+ "k3": {
+  "celdas": 20256,
+  "reservadas": 2071,
+  "grupo_min": 470,
+  "grupo_max": 1371,
+  "puntos_prueba": 142,
+  "dist_min_celda_prueba_m": 2600.1
+ },
+ "k4": {
+  "celdas": 22256,
+  "reservadas": 2247,
+  "grupo_min": 547,
+  "grupo_max": 1489,
+  "puntos_prueba": 146,
+  "dist_min_celda_prueba_m": 2600.0
+ },
+ "k5": {
+  "celdas": 20845,
+  "reservadas": 1986,
+  "grupo_min": 595,
+  "grupo_max": 1269,
+  "puntos_prueba": 146,
+  "dist_min_celda_prueba_m": 2601.4
+ }
+}

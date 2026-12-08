@@ -13,6 +13,9 @@ import numpy as np
 import pandas as pd
 
 AQUI = Path(__file__).resolve().parent
+# INFORME2_LEYENDA=5: lectura principal en cinco clases (PLAN, desviación del 2026-11-18); entradas y salidas en cinco_clases/
+if __import__("os").environ.get("INFORME2_LEYENDA") == "5":
+    AQUI = AQUI / "cinco_clases"
 PRIMARIO = ("slic_fino", "s2_mas_alphaearth")          # SLIC de 1 ha, entrada union
 
 

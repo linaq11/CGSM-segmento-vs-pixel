@@ -1,0 +1,7 @@
+grupo,pares,mediana_abs_rho,pct_mayor_0_8,max_abs_rho,comp_90
+espectral,435,0.5883188110573773,18.160919540229887,0.9913646065610773,
+AlphaEarth,2016,0.31486233105194544,0.496031746031746,0.8770179653357302,
+espectral frente a AlphaEarth,1920,0.38638783277447647,2.4479166666666665,0.8862428379286446,
+componentes para el 90 %: espectral,30,,,,5.0
+componentes para el 90 %: AlphaEarth,64,,,,16.0
+componentes para el 90 %: unión,94,,,,17.0

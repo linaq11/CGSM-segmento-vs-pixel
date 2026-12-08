@@ -1,0 +1,4 @@
+brazo,entrada,contraste,dif_macro_f1,p_permutacion_bloques,mcnemar_b,mcnemar_c,p_mcnemar,acuerdo_con_pixel,regla
+unetpp_3m_etiquetas_debiles,planet_20251216 RGB 3 m,unetpp 3 m − pixel union,-0.056,0.0812,41,61,0.0594,0.717,iguala
+deeplab_3m_etiquetas_debiles,planet_20251216 RGB 3 m,deeplab 3 m − pixel union,-0.057,0.0128,31,47,0.0888,0.762,por_debajo
+arquitectura,planet_20251216 RGB 3 m,unetpp − deeplab,0.001,0.9476,29,33,0.7035,0.81,no_importa

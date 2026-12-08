@@ -1,6 +1,113 @@
-# Documentación de los scripts
+# Documentación técnica del repositorio
 
-Cabecera y comentarios de cada script, extraídos del código con `generar_documentacion.py`, en el orden del flujo de trabajo del informe. Cada cabecera dice qué hace el script, qué lee, qué escribe y cómo se ejecuta.
+Detalle del contenido, las figuras, los datos externos y la configuración, seguido de la cabecera y los comentarios de cada script, extraídos del código con `generar_documentacion.py` en el orden del flujo de trabajo.
+
+## Contenido por carpeta
+
+| Carpeta | Archivos | Contenido |
+|---|---|---|
+| `scripts/` | 38 | Cadena principal sobre 720 puntos, numerada en el orden del flujo: compuesto y variables, segmentación, clasificación por segmento, contrastes con Holm, mapas y delimitación, transferencia temporal, exploratorios, experimentos complementarios, leyenda de cinco clases (`30`, `32`), eficiencia de etiquetado (`27`), análisis exploratorio (`33`), tablas agregadas (`36`), reproducción de Prithvi con etiquetas v1.1 (`68`) y scripts de figuras (`11`, `15b`, `26`, `28`, `31`, `34`, `35`). `coma_decimal.py` y `_leyenda_mayus.py` son módulos de formato que importan los scripts de figuras. |
+| `scripts/segunda_ronda/` | 9 | Copias de los scripts 01, 03, 05, 06, 12 y 21 ajustadas a la muestra de 820 puntos, Sentinel-1 como entrada (`24_s1_entrada.py`, `25_s1_brazo_completo.py`) y curva de aprendizaje del humedal herbáceo (`25_curva_humedal.py`). |
+| `scripts/muestra_2025/` | 4 | Módulo compartido de validación cruzada y pruebas (`40_ablacion_entradas.py`), sorteo de los puntos dirigidos y de los 60 puntos de transición con sus herramientas de etiquetado a ciegas en Earth Engine (`50`, `51`) y resumen del etiquetado de fracción de copa (`72_fraccion_copa_resultado.py`). |
+| `scripts/redes_3m/` | 6 | Mosaico PlanetScope y parches (`02`), sensibilidad binaria con UNet++ (`03`, `04`) y redes de seis clases con UNet++ y DeepLabV3+ (`05` a `07`). |
+| `scripts/separabilidad_historica/` | 6 | Prueba de repetibilidad de la interpretación (`13`, `18`), historia de NDVI de Landsat (`02`), contrastes prerregistrados de separabilidad (`03`) y análisis exploratorios de distancia a las referencias e historia (`05`, `06`). |
+| `scripts/emit/` | 3 | Descarga de las dos escenas EMIT L2A, extracción del espectro por punto y contrastes prerregistrados. |
+| `scripts/preentrenamiento/` | 5 | Módulo común, parches y celdas por pliegue, preentrenamiento geocluster, ajuste con submuestras y pruebas. |
+| `resultados/` | 88 | Resultados en seis clases con etiquetas v1.1 sobre 720 puntos: resúmenes por brazo, contrastes con p de permutación y de McNemar, F1 por clase, bordes e interior, voto por mayoría, delimitación, transferencia temporal, exploratorios, experimentos complementarios y calibración de Felzenszwalb. `resultados_informe2.md` reúne la lectura consolidada de la primera ronda en seis clases. |
+| `resultados/cinco_clases/` | 52 | Los mismos productos en cinco clases (línea base, familia de 47 contrastes, bordes, voto y delimitación), la comparación entre leyendas por reentrenamiento y por reagrupación de predicciones (`cinco_clases_2025_*.csv`) y la nota `COMPARACION_5c_6c.md`. |
+| `resultados/segunda_ronda/` | 59 | Muestra ampliada de 820 puntos, Sentinel-1 y curva de aprendizaje del humedal herbáceo. |
+| `resultados/redes_3m/` | 4 | Resumen y contrastes de UNet++ y DeepLabV3+ a 3 m y resumen de la sensibilidad binaria. |
+| `resultados/eficiencia_etiquetas/` | 4 | Curva por repetición, resumen por tamaño y pruebas por bloques, con etiquetas v1.1 y v1.3. |
+| `resultados/separabilidad_historica/` | 5 | Prueba de repetibilidad, contrastes de AUC con intervalos por bloques y resúmenes de los análisis de distancia e historia. |
+| `resultados/emit/` | 3 | Contrastes y resumen de EMIT con etiquetas v1.1 y lista de bandas conservadas. |
+| `resultados/preentrenamiento/` | 5 | Resumen por tamaño y brazo, pruebas con Holm, F1 por clase, exactitud de la tarea pretextual y celdas por pliegue. |
+| `resultados/sensibilidad_v13/` | 3 | Línea base por píxel en seis clases con etiquetas v1.3. |
+| `resultados/eda/` | 3 | Composición de la muestra por clase, redundancia de los predictores y AUC univariado entre humedal herbáceo y manglar degradado. |
+| `resultados/agregados/` | 21 | Tablas agregadas, sin datos por punto, que respaldan las cifras sin otro archivo de resultados, y `verificacion_agregados.csv`, que compara cada una con el valor reportado (`36_tablas_agregadas.py`). |
+| `figuras/` | 12 | Figuras en PNG, descritas en la tabla siguiente. |
+| `protocolos/` | 11 | Plan declarado antes de la familia de contrastes, con la desviación a cinco clases; prerregistros de las redes a 3 m, la sensibilidad binaria, la eficiencia de etiquetado, la separabilidad histórica, EMIT y el preentrenamiento; protocolo de repetibilidad, definición de clases de esa prueba y `TRAZABILIDAD.md`, que vincula cada tabla y figura con su script y su archivo de resultados. |
+
+## Figuras
+
+| Archivo | Contenido | Script |
+|---|---|---|
+| `fig_area_estudio.png` | Localización del área de estudio y compuesto seco de Sentinel-2 de 2025 con la cartografía de manglar de referencia. | `35_fig_area_estudio.py` |
+| `fig2_segmentaciones.png` | SAM grueso, SAM fino y SLIC de 16, 4, 1 y 0,25 ha en una ventana de 3 × 3 km. | `11_figuras.py` |
+| `fig3_diferencias_5c.png` | Diferencia de macro-F1 de cada brazo frente al píxel en cinco clases, por segmentador. | `11_figuras.py` |
+| `fig7_clases_5c.png` | F1 por clase del píxel y de los segmentos de SLIC de 0,25 y 1 ha y SAM fino en cinco clases. | `11_figuras.py` |
+| `fig4_bordes_5c.png` | Macro-F1 en puntos de borde e interiores en cinco clases. | `11_figuras.py` |
+| `fig5_delimitacion_5c.png` | Manglar intacto del mapa por píxel frente a INVEMAR, GMW y el corredor de 1 km. | `11_figuras.py` |
+| `fig6_exploratorios.png` | Macro-F1 en seis clases de los brazos principales y exploratorios con el rango entre pliegues. | `11_figuras.py` |
+| `fig8_cambio_objeto.png` | Cambio de 2021 a 2025 por píxel y por objeto de Felzenszwalb en una ventana de 10 × 10 km. | `15b_fig8_cambio_objeto.py` |
+| `fig9_segunda_ronda.png` | Curva de aprendizaje del humedal herbáceo y macro-F1 de las estrategias principales con 720 y 820 puntos. | `26_fig9_segunda_ronda.py` |
+| `fig10_eficiencia_etiquetas.png` | Curva de eficiencia de etiquetado de las tres entradas con etiquetas v1.1 y v1.3. | `28_fig10_eficiencia.py` |
+| `fig11_historia_ndvi.png` | NDVI de Landsat de diciembre a abril por lustro y clase en los 880 puntos. | `31_fig11_historia.py` |
+| `figB2_eda.png` | NDVI y MNDWI secos por clase y distribución de la correlación entre predictores. | `33_eda.py` |
+
+## Datos externos: detalle
+
+### Cubo de datos en Earth Engine
+
+Las variables espectrales se leen de un cubo mensual de Sentinel-2 (seis bandas, 10 m, 2025) y de Sentinel-1 (VV y VH en dB, 10 m, 2015 a 2025), publicado como activos privados en `projects/basic-buttress-338101/assets/cgsm_datacube_v1/`. Los scripts que los usan requieren acceso a ese proyecto o la sustitución de las rutas por un cubo equivalente construido desde `COPERNICUS/S2_SR_HARMONIZED` y `COPERNICUS/S1_GRD`. La extracción de variables por segmento se hace en Earth Engine y requiere `ee.Initialize(project=<proyecto>)` con un proyecto propio.
+
+### Otras fuentes
+
+- AlphaEarth: `GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL`, 2025.
+- ESA WorldCover 2021 (`ESA/WorldCover/v200`), para las etiquetas débiles de la transferencia temporal.
+- ECOSTRESS LST (`NASA/ECOSTRESS/L2T_LSTE/V2`), para la temperatura de superficie.
+- Landsat Collection 2, para la historia de NDVI desde 1984.
+- PlanetScope: mosaico del 16 de diciembre de 2025 con 14 escenas y máscaras UDM2, bajo licencia de Planet.
+- EMIT L2A RFL (NASA): escenas del 19 de febrero y del 27 de marzo de 2025, descargadas con `earthaccess` y una cuenta de Earthdata.
+- INVEMAR: cartografía del manglar de la CGSM a escala 1:25.000.
+- Global Mangrove Watch v3, 2020.
+
+### Modelos preentrenados y bibliotecas de terceros
+
+- Segment Anything Model ViT-H (Meta).
+- Prithvi-EO 2.0, 300M (IBM y NASA): `prithvi_mae.py`, `config.json` y `Prithvi_EO_V2_300M.pt` del repositorio de Hugging Face `ibm-nasa-geospatial/Prithvi-EO-2.0-300M`, colocados en `datos/prithvi/`.
+- Grounding DINO tiny (IDEA Research), mediante `transformers`.
+- DeepLabV3+ y UNet++ con ResNet-34 preentrenada en ImageNet, de `segmentation-models-pytorch`.
+- geo-deep-learning (Natural Resources Canada), clonado desde su repositorio para las redes a 3 m.
+
+### Muestra de referencia de 2025 (no distribuida)
+
+Los 720 puntos de referencia, los 100 puntos dirigidos de la segunda ronda, los 60 puntos de transición, el esquema de validación por bloques y la reserva de validación no se distribuyen. Los scripts los leen de `AVANCE TESIS/MUESTRA_2025/` (`etiquetas_2025.csv`, `pliegues_cv.csv`, `etiquetas_2025_ampliada.csv`, `pliegues_cv_ampliada.csv`, `etiquetas_2025_ampliada3.csv`, `pliegues_cv_ampliada3.csv`, `reserva_validacion.geojson`), con las columnas `id, lon, lat, clase_final, borde_final` y `id, bloque12, pliegue`.
+
+Tampoco se distribuyen los archivos por punto derivados de ella: variables extraídas, predicciones fuera de pliegue (`*_oof.csv`), agregados por segmento (`segmentos_puntos_*`), espectros de EMIT, historias de Landsat, fracción de copa y planillas de las pruebas de repetibilidad; ni las figuras que ubican los puntos (`figuras/fig1_muestra_5c.png` y `figuras/fig_flujo_miniaturas.png`), que `11_figuras.py` y `34_figura_flujo.py` regeneran; ni los rásteres de entrada y salida (`datos/`), los pesos de los modelos o los registros de ejecución con rutas locales.
+
+## Configuración y ejecución
+
+Los scripts localizan la muestra de referencia, el área de estudio y las carpetas de trabajo con rutas relativas a la ubicación de cada script, suponiendo que las carpetas `AVANCE TESIS`, `PROG_SIG`, `PERCEPCION REMOTA AVANZADA` y `RADAR` están junto a la carpeta que contiene el repositorio. Las etapas 3 en adelante trabajan sobre los CSV y los rásteres de las etapas 1 y 2. Con `INFORME2_LEYENDA=5`, los scripts 03, 05 y 06 leen y escriben en la subcarpeta `cinco_clases/`.
+
+Variables de entorno (opcionales; sin ellas se usa el valor por defecto relativo al script):
+
+- `CGSM_INVEMAR_GEOJSON`: GeoJSON `invemar_manglar_25k.geojson` de INVEMAR (por defecto `PROG_SIG/Docker_1/proyecto-cgsm/data/validation/`). Lo leen `06_mapas.py`, `11_figuras.py`, `12_filtro_mayoria.py`, `16_texto_langsam.py`, `35_fig_area_estudio.py` y los de `muestra_2025/`, `segunda_ronda/` y `separabilidad_historica/` que lo usan.
+- `CGSM_NATURALEARTH_DIR`: carpeta con los shapefiles de Natural Earth `ne_50m_admin_0_countries` y `ne_10m_admin_1_states_provinces` (`35_fig_area_estudio.py`).
+- `CGSM_EMIT_DIR`: carpeta con las escenas EMIT L2A RFL descargadas (`emit/`).
+- `CGSM_NISAR_DIR`: carpeta `polsar_nisar` con los CSV de polarimetría de NISAR (`separabilidad_historica/03_contrastes_condicion.py`).
+- `CGSM_GDL_REPO`: copia local de geo-deep-learning (`redes_3m/03_cgsm_entrenar.py` y `06_i2_entrenar.py`).
+- `CGSM_PIXEL_OOF`: predicción fuera de pliegue del píxel (`pixel_2025_oof.csv`) que `16_texto_langsam.py` usa como referencia; por defecto, el archivo junto al script. Las cifras del informe usan la de las etiquetas v1.1 (`informe2/v11_respaldo/pixel_2025_oof.csv`).
+- `36_tablas_agregadas.py` usa además `INFORME2_DIR`, `PRA_DIR`, `TESIS_DIR`, `INVEMAR_GEOJSON` y `AGREGADOS_DIR`, descritas en su cabecera.
+
+Tiempos de referencia: SAM ViT-H sobre el dominio completo tarda cerca de 17 minutos en la configuración gruesa y 130 en la fina con una GPU de 8 GB. DeepLabV3+, UNet++, Prithvi, Grounding DINO y la ResNet18 del preentrenamiento también requieren GPU.
+
+En Windows, una instalación paralela de PostGIS puede dejar en `PROJ_DATA` una base de datos de PROJ incompatible con la de `rasterio`; por eso los scripts fijan la ruta de PROJ del entorno de Python antes de importar `rasterio`.
+
+## Licencias de terceros
+
+- Copernicus Sentinel-1 y Sentinel-2: ESA.
+- AlphaEarth Satellite Embedding: Google, CC BY 4.0.
+- ESA WorldCover: CC BY 4.0.
+- Global Mangrove Watch: CC BY 4.0.
+- ECOSTRESS y EMIT: NASA.
+- Landsat Collection 2: USGS.
+- PlanetScope: licencia de Planet; las imágenes no se redistribuyen.
+- INVEMAR: según las condiciones de su portal de datos.
+- Segment Anything Model, Prithvi-EO 2.0 y Grounding DINO: Apache 2.0.
+
+# Scripts
+
+Cada cabecera dice qué hace el script, qué lee, qué escribe y cómo se ejecuta.
 
 ## 1. Compuesto y variables por punto
 
@@ -145,11 +252,12 @@ USO: python 03_clasificar_segmentos.py [--seg sam|slic] [--sin-gee]
 
 Comentarios en el código:
 
-- línea 43: construir, F_S2, BRAZOS, CONTRASTES
-- línea 101: heterogeneidad interna del segmento en la estacion seca
-- línea 119: tabla por punto con variables de segmento; sin segmento -> variables de pixel y sd 0
-- línea 132: contexto como rasgo (auditoría, punto 1): el pixel conserva sus 94 variables y anade las de su segmento
-- línea 136: brazos por segmento (variables del segmento) y brazo pixel + segmento
+- línea 35: INFORME2_LEYENDA=5: lectura principal en cinco clases (PLAN, desviación del 2026-11-18); etiquetas, píxel y salidas en cinco_clases/
+- línea 45: construir, F_S2, BRAZOS, CONTRASTES
+- línea 103: heterogeneidad interna del segmento en la estacion seca
+- línea 121: tabla por punto con variables de segmento; sin segmento -> variables de pixel y sd 0
+- línea 135: contexto como rasgo (auditoría, punto 1): el pixel conserva sus 94 variables y anade las de su segmento
+- línea 139: brazos por segmento (variables del segmento) y brazo pixel + segmento
 
 ## 3. Familia de contrastes, mapas, voto y delimitación
 
@@ -164,8 +272,9 @@ USO: python 05_pruebas_holm.py
 
 Comentarios en el código:
 
-- línea 16: SLIC de 1 ha, entrada union
-- línea 37: brazo de voto por mayoria (06), si existe: entra a la misma familia
+- línea 16: INFORME2_LEYENDA=5: lectura principal en cinco clases (PLAN, desviación del 2026-11-18); entradas y salidas en cinco_clases/
+- línea 19: SLIC de 1 ha, entrada union
+- línea 40: brazo de voto por mayoria (06), si existe: entra a la misma familia
 
 ### `06_mapas.py`
 
@@ -192,15 +301,18 @@ USO: python 06_mapas.py [--mapas] [--voto] [--delimitacion]   (sin argumentos: t
 Comentarios en el código:
 
 - línea 25: PostGIS deja un proj.db viejo en PROJ_DATA; rasterio necesita el suyo, fijado antes de importarlo (spec, reproducibilidad)
-- línea 48: ------------------------------------------------------------------ A. mapas por pixel
-- línea 107: ------------------------------------------------------------------ B. voto por mayoria
-- línea 143: sin segmento: decision por pixel del mismo mapa
-- línea 145: mapa de voto con el modelo completo, para la delimitacion
-- línea 163: ------------------------------------------------------------------ C. delimitacion frente a GMW 2020
-- línea 164: corredor de evaluacion alrededor de la union de referencias
-- línea 184: Corredor de evaluacion (regla anadida el 2026-10-19, ver PLAN): 1 km alrededor de la union INVEMAR + GMW, el mismo
-- línea 185: margen con que la propuesta define el AOI. Fuera del corredor las referencias no tienen cobertura (INVEMAR no
-- línea 186: cartografia la orilla oriental ni el sur), asi que el manglar del mapa alli se reporta aparte como sobreestimacion.
+- línea 46: codigos del manglar delimitado (intacto + degradado)
+- línea 48: INFORME2_LEYENDA=5: lectura principal en cinco clases (PLAN, desviacion del 2026-11-18). Etiquetas v1.1 con humedal y
+- línea 49: degradado unidos en "abierto"; mapas en datos/cinco_clases/; el manglar delimitado es solo el intacto; tablas en cinco_clases/
+- línea 57: ------------------------------------------------------------------ A. mapas por pixel
+- línea 117: ------------------------------------------------------------------ B. voto por mayoria
+- línea 154: sin segmento: decision por pixel del mismo mapa
+- línea 156: mapa de voto con el modelo completo, para la delimitacion
+- línea 174: ------------------------------------------------------------------ C. delimitacion frente a GMW 2020
+- línea 175: corredor de evaluacion alrededor de la union de referencias
+- línea 195: Corredor de evaluacion (regla anadida el 2026-10-19, ver PLAN): 1 km alrededor de la union INVEMAR + GMW, el mismo
+- línea 196: margen con que la propuesta define el AOI. Fuera del corredor las referencias no tienen cobertura (INVEMAR no
+- línea 197: cartografia la orilla oriental ni el sur), asi que el manglar del mapa alli se reporta aparte como sobreestimacion.
 
 ### `04_transferencia.py`
 
@@ -226,7 +338,27 @@ Comentarios en el código:
 - línea 50: las reflectancias de 2021 estan en 0-1 y las de 2025 en x10000 (asset del cubo): se igualan; los indices y la fenologia ya son adimensionales
 - línea 59: predecir flotante en un punto no flotante cuenta como error
 
-## 4. Exploratorios
+## 4. Leyenda de cinco clases
+
+### `32_pixel_cinco_clases.py`
+
+Lectura principal en cinco clases (desviación del 2026-11-18 en PLAN_informe2.md): línea base por píxel.
+Etiquetas v1.1 (v11_respaldo/variables_2025_puntos.csv) con humedal herbáceo y manglar degradado unidos en "abierto".
+Mismo motor que 01 y 30 (40_ablacion_entradas.py): Random Forest, pliegues de 12 km, búfer de 2.600 m, semilla.
+SALIDAS (cinco_clases/): variables_2025_puntos.csv (v1.1 con la clase unida), pixel_2025_oof.csv, pixel_2025_resumen.csv,
+pixel_2025_clases.csv, pixel_2025_pruebas.csv, con los mismos nombres de columnas que las de seis clases.
+USO: python -X utf8 32_pixel_cinco_clases.py
+
+### `30_cinco_clases.py`
+
+Lectura de cinco clases del Informe 2 (análisis posterior declarado, 2026-10-30): humedal herbáceo y manglar degradado unidos.
+Dos formas: (a) colapsar las predicciones de seis clases ya hechas; (b) reentrenar el Random Forest en cinco clases.
+Mismas variables, pliegues y búfer de la Tabla 1, etiquetas v1.1 (principal) y v1.3 (sensibilidad). Contrastes por permutación
+pareada por bloques.
+SALIDAS: cinco_clases_2025_resumen.csv, cinco_clases_2025_pruebas.csv
+USO: python -X utf8 30_cinco_clases.py
+
+## 5. Exploratorios
 
 ### `08_deeplab.py`
 
@@ -292,7 +424,7 @@ declara, como se hizo con 2021 en el Informe 1, donde cubria 305 de 600).
 SALIDA: tessera_2025_puntos.csv (id, T000..T127) y tessera_2025_cobertura.txt
 USO: python 07_tessera_2025.py
 
-## 5. Extensión posterior al cierre
+## 6. Experimentos complementarios
 
 ### `12_filtro_mayoria.py`
 
@@ -352,14 +484,16 @@ cada fecha. Se comparan: área cambiada, fragmentación del cambio (componentes 
 débil: etiqueta WorldCover 2021 en el punto frente a la etiqueta propia de 2025 agrupada a cuatro clases.
 
 SALIDAS: datos/mapa_2021_modelo2021.tif, datos/mapa_2025_modelo2021.tif, cambio_2025_{resumen,transiciones,puntos}.csv
-USO: python 15_cambio_objeto.py
+USO: python 15_cambio_objeto.py           (etiquetas clase_final, v1.3; salidas en informe2/)
+     python 15_cambio_objeto.py --v11     (etiquetas clase_final_v11; salidas cambio_2025_*.csv en informe2/v11_respaldo/)
 
 Comentarios en el código:
 
-- línea 36: resto de WorldCover → otro
-- línea 70: reflectancias de 2021 en 0-1 → unidades del cubo (x10000), como la pila
-- línea 98: WorldCover 2021 en los 720 puntos (referencia débil de 2021)
-- línea 143: puntos: referencia debil de cambio
+- línea 39: resto de WorldCover → otro
+- línea 73: reflectancias de 2021 en 0-1 → unidades del cubo (x10000), como la pila
+- línea 101: WorldCover 2021 en los 720 puntos (referencia débil de 2021)
+- línea 146: puntos: referencia debil de cambio
+- línea 155: cada unidad con sus propias clases
 
 ### `16_texto_langsam.py`
 
@@ -367,14 +501,18 @@ Extensión del Informe 2 (decisión de Lina, 2026-10-19): segmentación por text
 (Grounding DINO 'tiny' de transformers para las cajas y SAM ViT-H para las máscaras; equivalente a LangSAM de samgeo, Wu y Osco 2023). Indicación "mangrove" sobre teselas de 1024 px del compuesto
 RGB de estación seca 2025. No usa etiquetas, así que se evalúa en los 720 puntos sin pliegues: F1 de manglar (intacto +
 degradado) frente a no manglar, y delimitación contra INVEMAR y GMW en el corredor de 1 km como los demás mapas.
+La referencia del píxel es su predicción fuera de pliegue (brazo unión de pixel_2025_oof.csv, ruta en CGSM_PIXEL_OOF): el mapa
+final por píxel se entrenó con estos mismos puntos y daba F1 = 1,0 por construcción (corregido el 2026-12-08). Sin la variable
+lee pixel_2025_oof.csv junto al script; las cifras del Informe 2 usan el de las etiquetas v1.1 (informe2/v11_respaldo/).
 
-SALIDAS: datos/mapa_texto_mangrove.tif (1 = manglar según el texto), texto_2025_resumen.csv
+SALIDAS: datos/mapa_texto_mangrove.tif (1 = manglar según el texto), texto_2025_resumen_<indicación>.csv, junto al script
 USO: python 16_texto_langsam.py [--prompt mangrove] [--umbral 0.24]
 
 Comentarios en el código:
 
-- línea 37: samgeo.text_sam (groundingdino-py) no carga con transformers 5.x (BertModel sin get_extended_attention_mask, 19-oct);
-- línea 38: se usa Grounding DINO de transformers para las cajas por texto y SamPredictor para las máscaras de cada caja.
+- línea 40: samgeo.text_sam (groundingdino-py) no carga con transformers 5.x (BertModel sin get_extended_attention_mask, 19-oct);
+- línea 41: se usa Grounding DINO de transformers para las cajas por texto y SamPredictor para las máscaras de cada caja.
+- línea 97: etiquetas y prediccion del pixel salen del mismo archivo OOF, para que la version de etiquetas sea la de la corrida
 
 ### `17_serie_temporal.py`
 
@@ -445,6 +583,29 @@ Comentarios en el código:
 - línea 87: (1 + T*196, 1024)
 - línea 89: desplazamiento del punto dentro de la ventana cuando la ventana se recortó al borde
 
+### `68_prithvi_v11_reproduccion.py`
+
+Reproducción de la extensión Prithvi (19_prithvi.py) con las etiquetas v1.1, 2026-11-14.
+
+PRERREGISTRO (escrito antes de correr):
+  1. Pregunta: ¿las cifras v1.1 de Prithvi del Informe 2 (centro 0,407; contexto 0,440; −0,188 y −0,155 frente a
+     AlphaEarth) se reproducen desde los insumos v1.1 respaldados?
+  2. Insumos: v11_respaldo/variables_2025_puntos.csv y v11_respaldo/pixel_2025_oof.csv (18 oct), embeddings congelados
+     prithvi_2025_puntos.npz (19 oct). Código: main() de 19_prithvi.py sin cambios, solo con otra carpeta de trabajo.
+  3. Criterio: se reproduce si macro-F1, pliegues, exactitud y F1 por clase de los tres brazos coinciden con
+     v11_respaldo/prithvi_2025_resumen.csv a 3 decimales y las diferencias frente a AlphaEarth a 3 decimales.
+  4. Contraprueba: las etiquetas de la salida deben diferir de v1.3 (caché actual) en 79 puntos y en 0 de v1.1.
+  5. No se sobrescribe ningún archivo existente: todo va a v11_reproduccion/.
+
+SALIDA: v11_reproduccion/prithvi_2025_{resumen,pruebas,oof}.csv
+USO: python 68_prithvi_v11_reproduccion.py
+
+Comentarios en el código:
+
+- línea 43: misma main(), otra carpeta de trabajo
+- línea 46: criterio 3: comparar con el respaldo v1.1
+- línea 57: criterio 4: contraprueba de etiquetas
+
 ### `21_contexto_multiescala.py`
 
 Extensión del Informe 2 (decisión de Lina, 2026-10-19): contexto multiescala como rasgo.
@@ -473,7 +634,7 @@ máximo. Segmentadores: Felzenszwalb 0,25 ha y SLIC 0,25 ha. Contraste frente al
 SALIDAS: suavizado_prob_<seg>_puntos.csv (probabilidades medias por punto y pliegue), suavizado_2025_{resumen,pruebas,bordes,oof}.csv
 USO: python 22_suavizado_prob.py
 
-## 6. Segunda ronda de muestra (820 puntos)
+## 7. Ampliación de la muestra (820 puntos)
 
 ### `muestra_2025/50_puntos_dirigidos_2026-10.py`
 
@@ -676,6 +837,25 @@ Brazos (misma CV congelada, muestra de 820; contraste frente al píxel unión y 
 SALIDAS: s1_2025_puntos.csv (12 x 2 bandas por punto, píxel y objeto), s1_2025_{resumen,pruebas,bordes,oof}.csv
 USO: python 24_s1_entrada.py
 
+### `segunda_ronda/25_s1_brazo_completo.py`
+
+Sentinel-1 sobre el brazo de contexto completo de la Tabla 9 (decisión de Lina, 2026-12-04), con etiquetas v1.1.
+
+24_s1_entrada.py midió Sentinel-1 contra el píxel + medias del objeto SLIC 0,25 ha (188 variables, 0,602). El brazo de
+contexto de la Tabla 9 (03_clasificar_segmentos.py, pixel_mas_segmento) lleva además las desviaciones internas del objeto
+(258 variables, 0,613). Este script arma los dos brazos como sus scripts de origen, sobre los 820 puntos con la etiqueta
+clase_final_v11, les suma las mismas 28 variables S1 de 24 (píxel y media en el objeto SLIC, de s1_2025_puntos.csv) y
+contrasta cada brazo con S1 frente a su base sin S1. Control: los brazos sin S1 deben reproducir 0,602 y 0,613, y el de
+188 con S1, 0,607 (v11_respaldo/s1_2025_resumen.csv y segmento_2025_resumen_slic_025ha.csv).
+
+SALIDAS: v11_respaldo/s1_completo_2025_{resumen,pruebas}.csv
+USO: python 25_s1_brazo_completo.py
+
+Comentarios en el código:
+
+- línea 33: brazo de 24: píxel + medias del objeto (+ S1), con la misma imputación
+- línea 44: brazo de 03: píxel + medias + desviaciones del objeto, con la misma construcción
+
 ### `segunda_ronda/25_curva_humedal.py`
 
 Curva de aprendizaje de la clase humedal herbáceo sobre la muestra de 820 (Informe 2, segunda ronda).
@@ -687,39 +867,528 @@ con humedal y degradado fusionados (cinco clases).
 SALIDAS: curva_humedal_820.csv, fusion_humedal_degradado_820.csv
 USO: python 25_curva_humedal.py
 
-## 7. Figuras e informe
+## 8. Segmentación semántica a 3 m
+
+### `redes_3m/02_cgsm_datos.py`
+
+Variante CGSM del cuaderno UNet++ (preregistro PREREGISTRO_cgsm_unetpp.md): datos.
+1. Mosaico PlanetScope 16-dic-2025 a 3 m (UTM 18N), RGB 8 bits, escena más despejada encima; máscara udm2 clear.
+2. Etiquetas por pliegue desde mapa_pixel_2025_k<k>.tif (10 m, EPSG:9377): 0 sin dato, 1 no manglar, 2 manglar.
+3. Parches 512 x 512 sobre la AOI (>= 50 % válidos): image/<id>.tif, label_k<k>/<id>.tif, y tabla parches.csv con el
+   pliegue del bloque de 12 km de cada centro.
+USO: python -X utf8 02_cgsm_datos.py
+
+Comentarios en el código:
+
+- línea 38: merge toma el primer dato válido: la más despejada primero
+- línea 41: 1. mosaico RGB 8 bits: primero los píxeles despejados (udm2 clear = 1) de cualquier escena, en orden de clear_percent;
+- línea 42: después, relleno con píxeles no despejados, que se marcan como sin dato. (Corrección del 2026-10-28: el mosaico por
+- línea 43: escena entera dejaba sin tesela 388 de 720 puntos; esta regla es la misma que usó la extracción por punto.)
+- línea 53: primer píxel despejado por orden de clear_percent
+- línea 59: relleno visual; sigue siendo no válido (nube) para la etiqueta
+- línea 67: 2. etiquetas por pliegue en la malla de 3 m
+- línea 77: 3. parches sobre la AOI
+
+### `redes_3m/03_cgsm_entrenar.py`
+
+Variante CGSM del cuaderno UNet++: una red por pliegue k (preregistro PREREGISTRO_cgsm_unetpp.md).
+Entrena con los parches de los demás pliegues y de los bloques sin puntos (10 % por bloque como validación), con la
+etiqueta label_k<k>, y predice los parches del pliegue k. Mismo marco que la réplica (GDL, UNet++ ResNet-34 ImageNet,
+SoftCrossEntropy 0,1 con ignore_index 0, Adam 3e-4, ReduceLROnPlateau). Diferencias declaradas: 3 clases, 10 épocas,
+lote 8, precisión mixta 16 bits.
+USO: python -X utf8 03_cgsm_entrenar.py --pliegue 1 [--epocas 10]
+
+Comentarios en el código:
+
+- línea 102: predicción de los parches del pliegue k
+
+### `redes_3m/04_cgsm_evaluar.py`
+
+Variante CGSM del cuaderno UNet++: evaluación fuera de pliegue (preregistro PREREGISTRO_cgsm_unetpp.md, punto 4).
+1. Mosaico fuera de pliegue a 3 m con las predicciones de los cinco pliegues (salida_cgsm/k<k>/pred/*.tif).
+2. En los 720 puntos de la cadena del Informe 2: clase de la red en el píxel de 3 m (principal) y por mayoría 3 x 3
+   (sensibilidad); maestro = oof_s2_mas_alphaearth colapsado a manglar / no manglar; referencia = clase_final colapsada.
+   Macro-F1 de dos clases, por pliegue, permutación pareada por bloques de 12 km y McNemar; quién corrige a quién.
+3. Secundario: los 880 puntos v1.3 frente al mosaico.
+SALIDAS: salida_cgsm/mapa_unetpp_oof_3m.tif, cgsm_unetpp_puntos.csv, cgsm_unetpp_resumen.json
+USO: python -X utf8 04_cgsm_evaluar.py          (etiquetas v1.3)
+     python -X utf8 04_cgsm_evaluar.py --v11    (etiquetas v1.1: lee informe2/v11_respaldo/ y clase_final_v11; salidas con sufijo _v11)
+
+Comentarios en el código:
+
+- línea 49: puntos
+- línea 78: secundario: 880 puntos v1.3
+
+### `redes_3m/05_i2_etiquetas6.py`
+
+Tercera extensión del Informe 2 (PREREGISTRO_redes_3m.md): etiquetas de seis clases a 3 m por pliegue.
+Reutiliza el mosaico y los parches de 02_cgsm_datos.py; escribe datos_cgsm/label6_k<k>/<id>.tif con los códigos del
+mapa por píxel (1 agua, 2 humedal, 3 degradado, 4 intacto, 5 otro, 6 flotante; 0 sin dato, nube o fuera de la AOI).
+USO: python -X utf8 05_i2_etiquetas6.py
+
+### `redes_3m/06_i2_entrenar.py`
+
+Tercera extensión del Informe 2 (PREREGISTRO_redes_3m.md): una red de seis clases por pliegue k y arquitectura.
+Mismo marco que 03_cgsm_entrenar.py (GDL, ResNet-34 ImageNet, SoftCrossEntropy 0,1 con ignore_index 0, Adam 3e-4,
+ReduceLROnPlateau, 10 épocas, lote 8, 16-mixed). --modelo unetpp usa smp.UnetPlusPlus (la clase de GDL);
+--modelo deeplab reemplaza solo el modelo por smp.DeepLabV3Plus con el mismo codificador y pesos.
+USO: python -X utf8 06_i2_entrenar.py --modelo unetpp|deeplab --pliegue 1 [--epocas 10]
+
+Comentarios en el código:
+
+- línea 77: El ASPP de DeepLabV3+ aplica BatchNorm al promedio global (1 x 1): un último lote de un solo parche (529 = 66 x 8 + 1 en el
+- línea 78: pliegue 4) rompe el entrenamiento. Se descarta el lote incompleto (drop_last), un parche al azar por época; desviación declarada.
+
+### `redes_3m/07_i2_evaluar.py`
+
+Tercera extensión del Informe 2 (PREREGISTRO_redes_3m.md, punto 4): evaluación fuera de pliegue de seis clases.
+1. Mosaico OOF a 3 m por arquitectura (salida_i2/<modelo>/k<k>/pred/*.tif -> salida_i2/mapa_<modelo>_oof_3m.tif).
+2. En los 720 puntos de pixel_2025_oof.csv: clase de la red en el píxel de 3 m; macro-F1 de seis clases, por pliegue y
+   por clase; contraste pareado red − píxel unión (permutación por bloques de 12 km, 5.000; McNemar) sobre los puntos
+   con predicción; contraste UNet++ − DeepLabV3+. Reglas del preregistro.
+SALIDAS en informe2/: redes3m_2025_resumen.csv, redes3m_2025_pruebas.csv, redes3m_2025_oof.csv, redes3m_2025_resumen.json
+USO: python -X utf8 07_i2_evaluar.py          (etiquetas v1.3, informe2/)
+     python -X utf8 07_i2_evaluar.py --v11    (etiquetas v1.1: lee y escribe en informe2/v11_respaldo/)
+
+## 9. Eficiencia de etiquetado
+
+### `27_eficiencia_etiquetas.py`
+
+Curva de eficiencia de etiquetas sobre la muestra propia de 2025 (PREREGISTRO_eficiencia_etiquetas.md).
+Para cada versión de etiquetas (v1.1 principal, v1.3 sensibilidad), pliegue k (bloques de 12 km, búfer 2,6 km),
+tamaño n de entrenamiento y repetición: misma submuestra estratificada para las tres entradas, RF 500 árboles,
+predicción del pliegue. Macro-F1 OOF por repetición, diferencias pareadas, permutación por bloques en n clave.
+SALIDAS: eficiencia_etiquetas_2025_{curva,resumen,pruebas}.csv, eficiencia_etiquetas_2025_resumen.json
+USO: python -X utf8 27_eficiencia_etiquetas.py [--reps 20] [--jobs 4]
+
+Comentarios en el código:
+
+- línea 60: reanudable: una repetición por archivo (WinError 1450 a las ~3.000 corridas)
+
+## 10. Separabilidad histórica e hiperespectral
+
+### `muestra_2025/72_fraccion_copa_resultado.py`
+
+Lee el etiquetado completo de fracción de copa (id, caja, troncos muertos) de los 436 puntos, lo une a la lista (clase v1.3 oculta
+en la herramienta) y reporta: distribución de cajas, frecuencia de troncos muertos por clase, clase por la regla de dos
+dimensiones (>= 70 intacto; 20-70 degradado; < 20 con troncos muertos degradado; < 20 sin troncos humedal u otro) frente a v1.3,
+y guarda las dos variables como columnas nuevas en las etiquetas (sin tocar clase_final). Escribe la lista de 40 para consistencia.
+USO: python 72_fraccion_copa_resultado.py <archivo_con_el_cuadro_pegado>
+
+### `separabilidad_historica/13_lote_repetibilidad.py`
+
+Lote de repetibilidad antes de v2.0 (PROTOCOLO_repetibilidad.md): 40 puntos al azar de humedal, degradado e intacto v1.1, fuera
+de la revisión de 65, sorteados con semilla fija, sin id ni clase. Dos pasadas con códigos y orden distintos.
+SALIDAS: repetibilidad/pasada1.xlsx, pasada1.kml, pasada2.xlsx, pasada2.kml, clave_NO_ABRIR.csv
+USO: python -X utf8 13_lote_repetibilidad.py
+
+Comentarios en el código:
+
+- línea 40: estratificado: el azar dio 6 degradados
+
+### `separabilidad_historica/18_comparar_pasadas.py`
+
+Regla de repetibilidad (PROTOCOLO_repetibilidad.md, punto 5): compara pasada 1 y pasada 2 por la clave.
+Solo imprime agregados: completitud, fechas, acuerdo y kappa de clase, kappa de troncos, diferencia de copa y el
+veredicto. No imprime ningun punto ni ninguna clase. Guarda una copia de la pasada 2 como pasada2_llena.xlsx.
+USO: python -X utf8 18_comparar_pasadas.py
+
+Comentarios en el código:
+
+- línea 39: la pasada 1 usa el nombre largo, la 2 el corto
+
+### `separabilidad_historica/02_landsat_historia.py`
+
+Historia Landsat de los puntos de la muestra (PREREGISTRO_coherencia_trayectoria.md, punto 4).
+Mediana de NDVI de diciembre a abril por lustro, Collection 2 L2 (TM, ETM+ y OLI), nubes por QA_PIXEL, en los 880 puntos.
+SALIDA: landsat_historia_puntos.csv (id, ndvi_<periodo>, n_<periodo>)
+USO: python -X utf8 02_landsat_historia.py
+
+Comentarios en el código:
+
+- línea 34: reanudable: los periodos ya extraídos se saltan
+
+### `separabilidad_historica/03_contrastes_condicion.py`
+
+Contrastes del preregistro (PREREGISTRO_coherencia_trayectoria.md, punto 5): AUC orientado con IC bootstrap por bloques
+(2.000) en G1 (muerto frente a herbácea, regla de P1), G2 (degradado frente a humedal v1.1) y G3 (intacto frente a clase unida
+v1.1); diferencia pareada frente a DpRVI 3 x 3 del 16-dic-2025 y reglas.
+SALIDAS: condicion_contrastes.csv, condicion_resumen.json
+USO: python -X utf8 03_contrastes_condicion.py
+
+### `separabilidad_historica/05_definicion_contexto.py`
+
+Exploratorio, no preregistrado (2026-10-30, pregunta de la intérprete): ¿una definición por estructura y contexto separa mejor?
+Regla propuesta: degradado si hay troncos o estructura leñosa Y manglar cerca; humedal si es cobertura rasa o no hay manglar cerca.
+1. Distancia de cada punto a la unión INVEMAR 1:25.000 + GMW 2020 (referencias independientes) y al punto intacto más cercano.
+2. AUC de esas distancias entre degradado y humedal v1.1.
+3. Etiquetas nuevas con la regla, en los puntos con indicador de troncos, para D = 300, 500 y 1.000 m: cuántos puntos cambian.
+4. ¿Se aprende? RF binario (bloques de 12 km, búfer 2,6 km, 94 variables) con la etiqueta v1.1 y con las etiquetas nuevas, sin
+   usar la distancia como variable; y con v1.1 añadiendo la distancia como variable.
+5. Dónde se equivoca el modelo: acierto de seis clases por troncos, copa y distancia.
+SALIDAS: definicion_contexto_puntos.csv, definicion_contexto_resumen.txt
+USO: python -X utf8 05_definicion_contexto.py
+
+Comentarios en el código:
+
+- línea 57: puntos intactos de otros bloques: sin vecinos del propio bloque
+
+### `separabilidad_historica/06_historia_contexto.py`
+
+Exploratorio, no preregistrado (2026-10-30): dos ideas de la intérprete.
+A. "Solo leñoso" frente a "con vegetación rasa": ¿cuántos puntos tienen NDVI bajo en el óptico de 2025, y cómo se reparten?
+B. Temporal: ¿en la zona indecisa hubo dosel antes o después? Descriptores de la serie Landsat por lustro: máximo, mínimo, rango,
+   pendiente, último menos primero, y lustros con NDVI >= 0,70. AUC entre degradado y humedal v1.1, global y solo en los puntos
+   donde el RF duda (probabilidad fuera de pliegue entre 0,35 y 0,65).
+C. RF binario degradado-humedal: 94 variables; más distancia; más historia; más ambas.
+SALIDA: historia_contexto_resumen.txt
+USO: python -X utf8 06_historia_contexto.py
+
+### `emit/00_descargar_emit.py`
+
+Descarga las dos escenas EMIT L2A RFL del preregistro (reflectancia e incertidumbre no; solo RFL y MASK) a la carpeta indicada en CGSM_EMIT_DIR.
+Requiere ~/.netrc de Earthdata. Reanudable: no vuelve a bajar lo que ya existe con tamaño completo.
+USO: python -X utf8 00_descargar_emit.py
+
+### `emit/01_emit_puntos.py`
+
+E0 del preregistro EMIT: espectros EMIT en los 880 puntos v1.3 y Sentinel-2 de la cadena a 60 m.
+
+EMIT: para cada punto, el píxel de 60 m cuyo centro está más cerca (archivos L2A RFL del 19-feb-2025 y 27-mar-2025 en
+la carpeta CGSM_EMIT_DIR); se usa el 19 de febrero y, si allí falta o tiene nube, cirro o nube dilatada, el 27 de marzo. Bandas: las
+285, con la marca good_wavelengths del producto; las ventanas de absorción atmosférica se descartan en los contrastes.
+Media 3 x 3 (180 m) como sensibilidad (E3).
+Sentinel-2: medianas anuales 2025 del cubo de la cadena (B2, B3, B4, B8, B11, B12, NDVI, NDWI, CMRI) promediadas en el
+cuadrado de 60 m centrado en el píxel EMIT del punto (reduceRegions, escala 10 m), por tandas de 100 puntos en GEE.
+SALIDA: emit_puntos_2025.csv (una fila por punto: clase, bloque, pliegue, escena, lon/lat del píxel EMIT, e_<nm> x 285,
+        e3_<nm> x 285, s2_<banda> x 9, validez).
+USO: python -X utf8 01_emit_puntos.py
+
+Comentarios en el código:
+
+- línea 41: nube, cirro, nube dilatada
+- línea 43: distancia en metros aproximada: escala la longitud por cos(lat)
+- línea 48: ya asignado, o el centro más cercano está a más de 45 m (fuera de la escena)
+- línea 73: Sentinel-2 a 60 m en GEE, centrado en el píxel EMIT (sin crs explícito: GEE no tiene EPSG:9377 en su base; usa la proyección del cubo)
+
+### `emit/02_emit_contrastes.py`
+
+Contrastes E1, E2 y E3 del preregistro EMIT (PREREGISTRO_emit_cgsm.md), sobre emit_puntos_2025.csv.
+E1: Random Forest de tres clases (manglar intacto, manglar degradado, humedal herbáceo), pliegues de 12 km con exclusión de
+    2,6 km (abl.oof de la cadena de la tesis), brazos EMIT (bandas válidas fuera de las ventanas de absorción), Sentinel-2 a
+    60 m (9 rasgos) y unión; macro-F1 fuera de pliegue, permutación pareada por bloques (5.000) y McNemar; F1 por clase.
+E2: AUC de CAI, NDLI y posición del borde rojo, degradado frente a intacto y frente a herbácea, con IC bootstrap (2.000) y
+    p de permutación de etiquetas dentro de bloques (2.000).
+E3: E1 con la media 3 x 3 de EMIT (180 m).
+SALIDAS: emit_contrastes.csv, emit_resumen.json
+USO: python -X utf8 02_emit_contrastes.py          (etiquetas v1.3, clase_final)
+     python -X utf8 02_emit_contrastes.py --v11    (etiquetas v1.1, clase_final_v11; salidas con sufijo _v11)
+
+Comentarios en el código:
+
+- línea 67: E1 (y E3 con la media 3x3)
+- línea 84: E2: índices hiperespectrales
+
+## 11. Preentrenamiento autosupervisado
+
+### `preentrenamiento/comun_ssl.py`
+
+Piezas comunes de 11_pretexto.py y 12_ajuste.py (PREREGISTRO_ssl_cgsm.md): red, normalización, aumentos y bucle.
+
+Comentarios en el código:
+
+- línea 60: BatchNorm no admite un lote de 1 en entrenamiento
+
+### `preentrenamiento/10_parches_cgsm.py`
+
+Parches de la CGSM para el preentrenamiento geocluster (PREREGISTRO_ssl_cgsm.md).
+
+1. Rejilla regular de celdas de 24 x 24 px sobre la malla del cubo (EPSG:9377, 10 m) con los cuatro trimestres de 2025
+   apilados (q1..q4 x B2,B3,B4,B8,B11,B12 = 24 canales); se guardan las celdas con >= 90 % de píxeles válidos.
+2. Conjunto de pretexto por pliegue k: fuera de la reserva de validación de la tesis, fuera de los bloques de 12 km
+   con puntos de prueba del pliegue k y a >= 2,6 km de esos puntos; k-medias k = 20 sobre los centros; 10 % reservado.
+3. Parches de 24 x 24 px centrados en los 720 puntos (píxel central en la posición 12, 12).
+Contraprueba (c): el bloque de 12 km se reconstruye con la regla de 32_esquema_cv.py y debe coincidir con bloque12.
+
+SALIDAS en datos_cgsm/: celdas.npy (uint16, N x 24 x 24 x 24, memmap), celdas.csv (fila, col, x9377, y9377,
+bloque12, en_reserva, valido), puntos.npy (720 x 24 x 24 x 24), puntos.csv, pretexto_k<k>.npz (indices, grupo,
+reservada), resumen_parches.json
+USO: python -X utf8 10_parches_cgsm.py
+
+Comentarios en el código:
+
+- línea 21: el PROJ de PostGIS vuelve lenta la apertura de TIFF; se usa el de rasterio
+- línea 33: ...\PERCEPCION REMOTA AVANZADA
+- línea 48: la contraprueba debe fallar si la rejilla se corre 1 km
+- línea 59: 1. celdas válidas, leídas por franjas de 24 filas para no cargar 2 GB en memoria
+- línea 66: 24 x T x nc*T
+- línea 67: nc x 24 x T x T
+- línea 89: 3. parches de los puntos
+- línea 100: 2. conjunto de pretexto por pliegue
+
+### `preentrenamiento/11_pretexto.py`
+
+Preentrenamiento geocluster (y su control con grupos barajados) por pliegue (PREREGISTRO_ssl_cgsm.md).
+
+Por pliegue k: celdas del conjunto de pretexto de 10_parches_cgsm.py, normalizadas con media y desviación del 90 % de
+entrenamiento; ResNet18 de 24 canales que predice el grupo de k-medias (20); 50 épocas, Adam 1e-3, lotes de 256,
+giros y rotaciones. El brazo "barajado" permuta los grupos entre celdas (mismas imágenes y pasos, sin información
+geográfica). Exactitud del pretexto en el 10 % reservado: contraprueba (a); en el barajado debe quedar cerca de 1/20.
+
+SALIDAS: modelos/pre_{geo,barajado}_k<k>.pt (pesos sin la capa final, media, desv, curva, exactitud reservada)
+USO: python -X utf8 11_pretexto.py [--pliegues 1,2,3,4,5] [--brazos geo,barajado] [--epocas 50]
+
+### `preentrenamiento/12_ajuste.py`
+
+Ajuste sobre los 720 puntos de la muestra 2025 con tres inicializaciones y el RF de referencia (PREREGISTRO_ssl_cgsm.md).
+
+Por pliegue k, tamaño n y repetición: submuestra con la función y las semillas de informe2/27_eficiencia_etiquetas.py
+(etiquetas v1.1, búfer 2,6 km); sobre ella se ajustan la ResNet18 preentrenada con geocluster, la barajada y la
+aleatoria (30 épocas fijas, Adam 1e-3, lotes de 32, sin parada temprana) y el RF s2_multitemporal de 500 árboles.
+Se predicen los puntos de prueba del pliegue. Normalización: media y desviación del conjunto de pretexto del pliegue,
+igual para los tres brazos de red. Reanudable: un archivo por (k, n, rep) en ajuste_ckpt/.
+
+SALIDA: oof_ssl_cgsm.csv (id, pliegue, n, n_real, rep, brazo, clase_final, pred)
+USO: python -X utf8 12_ajuste.py [--pliegues 1,...] [--tamanos 25,50,100,200,todo] [--reps 5] [--sufijo _piloto]
+
+### `preentrenamiento/13_pruebas.py`
+
+Reglas de decisión del PREREGISTRO_ssl_cgsm.md sobre oof_ssl_cgsm.csv.
+
+Principal (n = 50, 100 y todo): geocluster − aleatorio; "ayuda" si diferencia media > 0,03, gana en >= 4 de 5
+repeticiones y la permutación por bloques de 12 km sobre la repetición mediana da p < 0,05 tras Holm (3 pruebas).
+Atribución: geocluster − barajado con la misma regla. Secundaria: geocluster frente al RF con el total (p >= 0,05 iguala).
+SALIDAS: ssl_cgsm_{resumen,pruebas,clases}.csv, ssl_cgsm_resultado.json
+USO: python -X utf8 13_pruebas.py [--sufijo _piloto]
+
+Comentarios en el código:
+
+- línea 63: secundaria: geo frente al RF con el total
+
+## 12. Análisis exploratorio de datos y tablas agregadas
+
+### `33_eda.py`
+
+Análisis exploratorio de datos del Informe 2 (Anexo B): la muestra y las entradas, descriptivo y posterior.
+
+ENTRADA: v11_respaldo/variables_2025_puntos.csv (720 puntos, etiquetas v1.1, 30 variables espectrales y 64 de AlphaEarth).
+SALIDAS: eda_2025_clases.csv (por clase: n, bordes, medianas y rango intercuartílico de tres índices),
+         eda_2025_redundancia.csv (|rho| de Spearman por grupo de pares y componentes principales para el 90 %),
+         eda_2025_auc_humedal_degradado.csv (AUC univariada humedal frente a degradado, sin orientar),
+         figuras/figB2_eda.png
+USO: python -X utf8 33_eda.py
+No cambia ningún resultado del informe: no hay prueba ni regla, solo descripción.
+
+Comentarios en el código:
+
+- línea 46: 1. por clase
+- línea 57: 2. redundancia entre variables
+- línea 70: 3. separación univariada humedal frente a degradado
+- línea 77: figura
+
+### `36_tablas_agregadas.py`
+
+Tablas agregadas que respaldan las cifras del Informe 2 que no tenían archivo de resultados publicado.
+
+Lee los archivos originales del proyecto (datos por punto, rásteres y capas de referencia, que NO se publican) y
+escribe solo tablas agregadas en resultados/agregados/: conteos, porcentajes, medianas por clase, áreas totales.
+Ninguna salida contiene coordenadas, identificadores, etiquetas, variables ni predicciones por punto.
+
+Cada bloque corresponde a un grupo de cifras sin archivo publicado (ver protocolos/TRAZABILIDAD.md). Al final escribe
+verificacion_agregados.csv, que compara cada cifra calculada con la del manuscrito al número de decimales con que el
+manuscrito la muestra (redondeo half-up). Lo que no se puede recalcular con los archivos en disco queda como
+"no_reproducida", sin valor inventado.
+
+RUTAS (variables de entorno; por defecto, la convención del resto de scripts: el script se corre desde la copia de
+la carpeta informe2):
+    INFORME2_DIR     carpeta informe2 (datos/, v11_respaldo/, variables y salidas originales)
+    PRA_DIR          carpeta del curso (por defecto, la madre de INFORME2_DIR)
+    TESIS_DIR        carpeta AVANCE TESIS (por defecto, PRA_DIR/../AVANCE TESIS)
+    INVEMAR_GEOJSON  capa INVEMAR 1:25.000 (por defecto, TESIS_DIR/../PROG_SIG/Docker_1/proyecto-cgsm/data/validation/...)
+    AGREGADOS_DIR    salida (por defecto, resultados/agregados del repositorio)
+
+USO: python -X utf8 36_tablas_agregadas.py            (todos los bloques)
+     python -X utf8 36_tablas_agregadas.py g3 g6      (solo esos bloques)
+
+Comentarios en el código:
+
+- línea 49: filas de verificacion
+- línea 96: ---------------------------------------------------------------- G1. segmentacion: objetos, ventana de la figura 4, PCA
+- línea 108: conteos de la prosa del Anexo C (SLIC: 139, 16, 4, 1 y 0,25 ha = slic, slic_16ha, slic_4ha, slic_fino, slic_025ha)
+- línea 115: Figura 4: objetos en la ventana de 3 km (misma seleccion de punto que 11_figuras.fig2)
+- línea 130: PCA de AlphaEarth (misma cuenta que 23_felz_embedding.exportar_pca3)
+- línea 140: ---------------------------------------------------------------- G2. referencias de delimitacion y cobertura de la muestra
+- línea 161: cobertura de la muestra de 720 puntos (v1.1)
+- línea 165: cobertura por poligono (sin rasterizar) como contraste
+- línea 170: mapa del modelo completo v1.1 (datos/v11_mapas; el de datos/ fue regenerado con v1.3 el 2026-10-22). Codigos 3 y 4 = manglar
+- línea 187: revision de los puntos de manglar lejanos
+- línea 197: ---------------------------------------------------------------- G3. muestreo dirigido (Tabla 4 y prosa)
+- línea 217: ---------------------------------------------------------------- G4. fraccion de copa y troncos
+- línea 219: la clase_final del archivo es la de la muestra al 2026-10-22; el manuscrito usa v1.1 (clase_final_v11 de la muestra
+- línea 220: ampliada de 880 puntos), con la que las cifras coinciden
+- línea 240: ---------------------------------------------------------------- G5. versiones de etiquetas
+- línea 254: ---------------------------------------------------------------- G6. confusion en seis clases (v1.1)
+- línea 272: ---------------------------------------------------------------- G7. historia Landsat por clase
+- línea 292: ---------------------------------------------------------------- G8. cambio 2021 a 2025
+- línea 309: ventana de la Figura C2 (misma cuenta que 15b_fig8_cambio_objeto.main)
+- línea 333: ---------------------------------------------------------------- G9. SAM con indicaciones y SAM por texto
+- línea 353: ---------------------------------------------------------------- G10. ECOSTRESS
+- línea 361: ---------------------------------------------------------------- G11. parametros de ejecucion
+- línea 364: DMD (interpolacion de 41_diferencia_minima_detectable.py)
+- línea 368: redes a 3 m
+- línea 376: preentrenamiento
+- línea 389: DeepLab exploratorio: declarado en resultados_informe2.md (publicado)
+- línea 401: ---------------------------------------------------------------- G12. EMIT, aumentos de F1 por clase
+
+## 13. Figuras
+
+### `35_fig_area_estudio.py`
+
+Figura 1 del Informe 2: área de estudio (estilo artículo: sin título, leyenda fuera del mapa).
+
+a) Localización: Colombia y el departamento del Magdalena (Natural Earth 1:50 m y 1:10 m, en disco).
+b) Dominio analítico (AOI_tesis_CGSM_v1, 2.042 km²) sobre el compuesto seco de Sentinel-2 de 2025
+   (datos/s2_2025_seca_8bit.tif, EPSG:9377 reproyectado a EPSG:4326) y la capa de manglar 1:25.000 del INVEMAR.
+Leyenda con mayúscula inicial en cada palabra (pedido de Lina, 2026-12-08).
+SALIDA: figuras/fig_area_estudio.png
+USO: python 35_fig_area_estudio.py
+
+Comentarios en el código:
+
+- línea 54: Compuesto Sentinel-2 (B4, B3, B2) reproyectado a geográficas, con 1/4 de la resolución
+- línea 80: a) Localización
+- línea 95: b) Dominio analítico
+- línea 96: mar
+- línea 97: tierra; el límite oeste del Magdalena es el río
+- línea 112: Escala de 10 km y norte
+- línea 124: Leyenda fuera de los mapas, mayúscula inicial en cada palabra
+
+### `34_figura_flujo.py`
+
+Figura 2 del Informe 2 (Diseño experimental): flujo de trabajo en ocho etapas con sus productos.
+
+Diseño propio, distinto del de la figura de flujo del informe de radar: dos filas. Arriba, las tres etapas de
+preparación en secuencia, unidas por flechas horizontales; abajo, los cinco bloques de análisis, que parten de la
+muestra y de los segmentos y no dependen entre sí. Cada tarjeta lleva un número en círculo, dos o tres frases cortas
+y, al pie, una banda con el producto de la etapa. Dos colores: uno para preparación y otro para análisis.
+Variante con miniaturas (argumento "miniaturas"): una imagen en cada etapa de preparación: el área completa de
+datos/s2_2025_seca_rgb.tif (compuesto seco), el panel a completo de figuras/fig1_muestra_5c.png (puntos) y el panel b
+de figuras/fig2_segmentaciones.png (SAM fino, ventana de 3 km). Solo la fila de arriba: abajo las tarjetas son demasiado angostas.
+DATOS: ninguno más; los textos resumen el diseño del Informe 2 (2026-12-08). fig_flujo_miniaturas.png no se
+distribuye, porque su miniatura de la muestra ubica los puntos.
+SALIDA: figuras/fig_flujo.png o figuras/fig_flujo_miniaturas.png
+USO: python -X utf8 34_figura_flujo.py [miniaturas]
+
+Comentarios en el código:
+
+- línea 29: alto de la miniatura, pulgadas
+- línea 34: color fuerte (barra, círculo) y tinte (banda de productos)
+- línea 39: (número, título, frases cortas, producto). Como en los flujos publicados, la banda nombra el producto, no tablas ni figuras.
+- línea 75: aire entre frases
+- línea 120: misma cabecera en toda la fila, para que los textos empiecen a la misma altura
+- línea 149: fuera del área de estudio el raster y la figura 1 son negros; se pasa a blanco
+- línea 152: área de estudio y muestra completas; la segmentación en su ventana de 3 km, porque a escala de toda el área
+- línea 153: los segmentos de 0,25 a 1 ha no se verían
+- línea 161: alturas de arriba hacia abajo, en pulgadas (1 unidad = 1 pulgada)
+- línea 162: rótulo de fila
+- línea 163: zona entre filas: rótulo, bus y flechas
+- línea 188: imagen completa, centrada, sin deformar
+- línea 210: fila de preparación
+- línea 221: conexión: de la segmentación a los cinco bloques
 
 ### `11_figuras.py`
 
 Figuras del Informe 2 (segmento frente a píxel, CGSM 2025). Todas se leen de las salidas reales de 01 a 10.
 
 SALIDA: figuras/fig1_muestra.png, fig2_segmentaciones.png, fig3_diferencias.png, fig4_bordes.png,
-        fig5_delimitacion.png, fig6_exploratorios.png, fig7_clases.png
+        fig5_delimitacion.png, fig6_exploratorios.png, fig7_clases.png; con la leyenda de cinco clases, las
+        figuras 1, 3, 4, 5 y 7 llevan el sufijo _5c. fig1_muestra_5c.png no se distribuye: ubica los puntos.
 USO: python 11_figuras.py
 
 Comentarios en el código:
 
-- línea 72: 3 km x 3 km
-- línea 137: 1 acuerdo, 2 mapa fuera de ref en corredor, 3 mapa fuera del corredor, 4 ref sin mapa
+- línea 18: noqa: F401  primera letra en mayúscula en las leyendas
+- línea 35: INFORME2_LEYENDA=5: lectura principal en cinco clases (PLAN, desviación del 2026-11-18). Lee de cinco_clases/ y escribe
+- línea 36: figuras con sufijo _5c; las de seis clases no se tocan. Las figuras 1, 2 y 6 no dependen de la leyenda principal.
+- línea 41: códigos del mapa: índice en CLASES de 06_mapas.py + 1
+- línea 89: el amarillo claro no se ve sobre fondo blanco
+- línea 98: etiquetas v1.1, con lon y lat
+- línea 103: 3 km x 3 km
+- línea 136: el voto por mayoría solo existe para SAM y SLIC
+- línea 144: sin parametros de SAM: las etiquetas se pisaban
+- línea 169: 1 acuerdo, 2 mapa fuera de ref en corredor, 3 mapa fuera del corredor, 4 ref sin mapa
+- línea 215: la red exploratoria solo existe en seis clases
+- línea 224: en seis clases solo se rehacen 1, 2 y 6: las 3, 4, 5 y 7 de seis clases pasan al anexo como tablas, y el mapa de
+- línea 225: datos/mapa_pixel_2025.tif ya es de v1.3
+
+### `15b_fig8_cambio_objeto.py`
+
+Figura 8 del Informe 2: cambio 2021 a 2025 por píxel y por objeto en una ventana de 10 km x 10 km del complejo occidental.
+Reproduce la figura hecha el 2026-10-19 en línea (sin script) a partir de las salidas de 15_cambio_objeto.py: misma ventana
+(1.000 x 1.000 píxeles de 10 m centrados en 74,55 O, 10,80 N), mismos colores y misma regla de cambio por objeto (clase
+mayoritaria de cada objeto de Felzenszwalb de 1 ha en cada fecha). Estilo de revista: sin título dentro, letras de panel,
+leyenda fuera de los mapas. Las fracciones de cambio de la ventana se imprimen para el pie de figura.
+ENTRADAS: datos/mapa_2021_modelo2021.tif, datos/mapa_2025_modelo2021.tif, datos/segmentos_felz_1ha.tif
+SALIDA: figuras/fig8_cambio_objeto.png
+USO: python 15b_fig8_cambio_objeto.py
+
+Comentarios en el código:
+
+- línea 20: noqa: F401  primera letra en mayúscula en las leyendas
+- línea 30: lon, lat
+- línea 31: semilado en píxeles de 10 m: ventana de 10 km
+- línea 74: barra de escala de 2 km en el panel a (1 px = 10 m)
 
 ### `26_fig9_segunda_ronda.py`
 
-Figura 9 del Informe 2: segunda ronda. a) curva de aprendizaje de humedal sobre los 820 (informe2_ampliada/curva_humedal_820.csv),
-b) macro-F1 de los brazos principales en las dos rondas, leída de los resúmenes reales de informe2/ e informe2_ampliada/.
+Figura 9 del Informe 2: segunda ronda, etiquetas v1.1 (las de la Tabla 9).
+a) curva de aprendizaje de humedal sobre los 820 puntos; b) macro-F1 de los brazos principales en las dos rondas.
+FUENTES (v1.1): 720 en informe2/v11_respaldo/, 820 en informe2_ampliada/v11_respaldo/ (copia del 2026-12-04 de los
+resultados del 19-20 oct, ver ORIGEN.txt). Las carpetas raíz de informe2/ e informe2_ampliada/ son v1.3 desde el 22-23 oct
+y no reproducen la Tabla 9; por eso la figura no las lee.
+Estilo de revista: sin título dentro, letras de panel, leyenda fuera de los ejes.
 SALIDA: figuras/fig9_segunda_ronda.png
 USO: python 26_fig9_segunda_ronda.py
 
-### `informe_a_word.py`
+Comentarios en el código:
 
-Convierte Informe2.md en Informe2.docx: carta, margenes 2,5 cm, Calibri 11,
-cuerpo justificado, encabezados en negrita sin numerar, tablas markdown con fila
-de encabezado sombreada y figuras insertadas desde ![pie](ruta).
+- línea 16: noqa: F401  primera letra en mayúscula en las leyendas
 
-El bloque de cabecera (lineas antes del primer "## ") va una por linea, sin
-negrita, salvo la ultima, que es el titulo.
+### `28_fig10_eficiencia.py`
 
-USO
-    python informe_a_word.py
+Figura 10 del Informe 2: curva de eficiencia de etiquetas (PREREGISTRO_eficiencia_etiquetas.md).
+Lee eficiencia_etiquetas_2025_resumen.csv (mediana y percentiles 2,5 y 97,5 entre 20 repeticiones por tamaño y entrada)
+y dibuja dos paneles, v1.1 (principal) y v1.3 (sensibilidad), con el total de entrenamiento como último punto.
+SALIDA: figuras/fig10_eficiencia_etiquetas.png
+USO: python -X utf8 28_fig10_eficiencia.py
+
+Comentarios en el código:
+
+- línea 13: noqa: F401  primera letra en mayúscula en las leyendas
+- línea 31: etiquetas finales a menos de 0,006: una baja y otra sube
+
+### `31_fig11_historia.py`
+
+Figura 11 del Informe 2: mediana de NDVI de época seca por lustro y clase v1.1 en los 880 puntos (Landsat Collection 2).
+Entrada: AVANCE TESIS/CONDICION/landsat_historia_puntos.csv. SALIDA: figuras/fig11_historia_ndvi.png
+USO: python -X utf8 31_fig11_historia.py
+
+Comentarios en el código:
+
+- línea 11: noqa: F401  primera letra en mayúscula en las leyendas
+
+### `coma_decimal.py`
+
+Coma decimal en las figuras del Informe 2, para que coincidan con el texto en español.
+
+activar() pone los ejes de matplotlib con el separador del español (coma decimal, punto de miles);
+num(x, d) da el mismo formato para los rótulos escritos a mano.
+
+### `_leyenda_mayus.py`
+
+Primera letra en mayúscula en las entradas de toda leyenda de matplotlib.
+Se importa una vez en cada script de figuras; no toca los títulos de leyenda
+(empiezan con letras de panel, como "a, b: clase").
 
 ## Dependencia compartida de la muestra de 2025
 

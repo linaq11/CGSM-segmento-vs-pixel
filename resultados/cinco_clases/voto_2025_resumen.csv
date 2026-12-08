@@ -1,0 +1,8 @@
+segmentador,brazo,macro_f1_oof,min_pliegue,max_pliegue,exactitud,f1_abierto,f1_agua,f1_manglar_intacto,f1_otro,f1_vegetacion_flotante
+sam,voto_mayoria_union,0.521,0.337,0.595,0.576,0.59,0.694,0.543,0.338,0.438
+sam_fino,voto_mayoria_union,0.567,0.492,0.602,0.607,0.579,0.727,0.594,0.4,0.534
+slic,voto_mayoria_union,0.487,0.351,0.55,0.537,0.586,0.614,0.488,0.29,0.459
+slic_fino,voto_mayoria_union,0.665,0.515,0.697,0.701,0.683,0.773,0.747,0.529,0.592
+slic_16ha,voto_mayoria_union,0.597,0.43,0.673,0.635,0.644,0.687,0.634,0.431,0.587
+slic_4ha,voto_mayoria_union,0.624,0.449,0.71,0.665,0.658,0.734,0.694,0.462,0.573
+slic_025ha,voto_mayoria_union,0.695,0.526,0.749,0.722,0.706,0.787,0.779,0.6,0.603

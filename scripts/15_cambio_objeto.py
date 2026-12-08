@@ -10,10 +10,12 @@ cada fecha. Se comparan: área cambiada, fragmentación del cambio (componentes 
 débil: etiqueta WorldCover 2021 en el punto frente a la etiqueta propia de 2025 agrupada a cuatro clases.
 
 SALIDAS: datos/mapa_2021_modelo2021.tif, datos/mapa_2025_modelo2021.tif, cambio_2025_{resumen,transiciones,puntos}.csv
-USO: python 15_cambio_objeto.py
+USO: python 15_cambio_objeto.py           (etiquetas clase_final, v1.3; salidas en informe2/)
+     python 15_cambio_objeto.py --v11     (etiquetas clase_final_v11; salidas cambio_2025_*.csv en informe2/v11_respaldo/)
 """
 import importlib.util
 import os
+import sys
 
 os.environ["PROJ_DATA"] = os.path.join(importlib.util.find_spec("rasterio").submodule_search_locations[0], "proj_data"); os.environ["PROJ_LIB"] = os.environ["PROJ_DATA"]
 from pathlib import Path
@@ -23,6 +25,7 @@ import pandas as pd
 import rasterio
 
 AQUI = Path(__file__).resolve().parent
+V11 = "--v11" in sys.argv; COL = "clase_final_v11" if V11 else "clase_final"; SAL = AQUI / "v11_respaldo" if V11 else AQUI
 DATOS = AQUI / "datos"
 MUESTRA = AQUI.parent.parent / "AVANCE TESIS" / "MUESTRA_2025"
 INF1 = AQUI.parent / "informe1" / "linea_base_2021" / "variables_puntos.csv"
@@ -139,21 +142,22 @@ def main():
     for a in range(1, 5):
         for b in range(1, 5):
             trans.append(dict(de=CLASES4[a - 1], a=CLASES4[b - 1], area_pixel_ha=round(((m21 == a) & (m25 == b) & dom).sum() * 0.01), area_objeto_ha=round(((o21 == a) & (o25 == b) & dom).sum() * 0.01)))
-    pd.DataFrame(trans).to_csv(AQUI / "cambio_2025_transiciones.csv", index=False)
+    pd.DataFrame(trans).to_csv(SAL / "cambio_2025_transiciones.csv", index=False)
     # puntos: referencia debil de cambio
-    e = pd.read_csv(MUESTRA / "etiquetas_2025.csv")[["id", "lon", "lat", "clase_final"]].merge(wc, on="id")
+    e = pd.read_csv(MUESTRA / "etiquetas_2025.csv")[["id", "lon", "lat", COL]].rename(columns={COL: "clase_final"}).merge(wc, on="id")
     e = e[e.clase_final != "vegetacion_flotante"].copy(); e["ref21"] = e.wc.map(lambda v: WC4.get(int(v), "otro") if pd.notna(v) else np.nan); e["ref25"] = e.clase_final.map(A4)
     e = e.dropna(subset=["ref21"]); e["cambio_ref"] = e.ref21 != e.ref25
     x, y = Transformer.from_crs(4326, 9377, always_xy=True).transform(e.lon.values, e.lat.values); fil, col = rowcol(trf, x, y)
     fil = np.clip(fil, 0, m21.shape[0] - 1); col = np.clip(col, 0, m21.shape[1] - 1)
     e["cambio_pixel"] = camb_px[fil, col]; e["cambio_objeto"] = camb_ob[fil, col]
     e["m21"] = [CLASES4[v - 1] if v > 0 else "sin dato" for v in m21[fil, col]]; e["m25"] = [CLASES4[v - 1] if v > 0 else "sin dato" for v in m25[fil, col]]
-    for u in ("pixel", "objeto"):
+    e["o21"] = [CLASES4[v - 1] if v > 0 else "sin dato" for v in o21[fil, col]]; e["o25"] = [CLASES4[v - 1] if v > 0 else "sin dato" for v in o25[fil, col]]
+    for u, c21, c25 in (("pixel", "m21", "m25"), ("objeto", "o21", "o25")):   # cada unidad con sus propias clases
         p = e["cambio_" + u].to_numpy(); r = e.cambio_ref.to_numpy()
         res_p = dict(unidad=u, n=len(e), prevalencia_cambio_ref=round(float(r.mean()), 3), exactitud=round(float((p == r).mean()), 3), f1_cambio=round(f1_score(r, p), 3), f1_sin_cambio=round(f1_score(~r, ~p), 3),
-                     predicho_cambio=int(p.sum()), acuerdo_en_cambio_de_clase=round(float(((e.m21 == e.ref21) & (e.m25 == e.ref25))[p & r].mean()), 3) if (p & r).any() else np.nan)
+                     predicho_cambio=int(p.sum()), acuerdo_en_cambio_de_clase=round(float(((e[c21] == e.ref21) & (e[c25] == e.ref25))[p & r].mean()), 3) if (p & r).any() else np.nan)
         res.append(res_p); print(res_p, flush=True)
-    pd.DataFrame(res).to_csv(AQUI / "cambio_2025_resumen.csv", index=False); e.to_csv(AQUI / "cambio_2025_puntos.csv", index=False)
+    pd.DataFrame(res).to_csv(SAL / "cambio_2025_resumen.csv", index=False); e.to_csv(SAL / "cambio_2025_puntos.csv", index=False)
 
 
 if __name__ == "__main__":

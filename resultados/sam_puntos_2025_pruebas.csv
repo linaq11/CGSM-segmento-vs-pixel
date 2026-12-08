@@ -1,0 +1,4 @@
+brazo,contraste,dif_macro_f1,p_permutacion_bloques,mcnemar_b,mcnemar_c,p_mcnemar
+sam_puntos_pintura_mejor,pintura_mejor − pixel union,-0.012,0.008,2,13,0.0074
+sam_puntos_pintura_menor,pintura_menor − pixel union,-0.001,1.0,0,1,1.0
+sam_puntos_objeto_propio,objeto_propio − pixel union,-0.009,0.025,0,10,0.002

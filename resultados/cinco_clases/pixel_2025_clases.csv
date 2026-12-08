@@ -1,0 +1,16 @@
+brazo,clase,f1,n
+s2_multitemporal,abierto,0.645,184
+s2_multitemporal,agua,0.784,212
+s2_multitemporal,manglar_intacto,0.743,151
+s2_multitemporal,otro,0.493,44
+s2_multitemporal,vegetacion_flotante,0.562,129
+alphaearth,abierto,0.695,184
+alphaearth,agua,0.817,212
+alphaearth,manglar_intacto,0.811,151
+alphaearth,otro,0.58,44
+alphaearth,vegetacion_flotante,0.613,129
+s2_mas_alphaearth,abierto,0.693,184
+s2_mas_alphaearth,agua,0.8,212
+s2_mas_alphaearth,manglar_intacto,0.807,151
+s2_mas_alphaearth,otro,0.583,44
+s2_mas_alphaearth,vegetacion_flotante,0.604,129

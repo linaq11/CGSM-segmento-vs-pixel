@@ -1,0 +1,9 @@
+contraste,n,macro_f1_EMIT,f1_manglar_intacto_EMIT,f1_manglar_degradado_EMIT,f1_humedal_herbaceo_EMIT,macro_f1_S2_60m,f1_manglar_intacto_S2_60m,f1_manglar_degradado_S2_60m,f1_humedal_herbaceo_S2_60m,macro_f1_union,f1_manglar_intacto_union,f1_manglar_degradado_union,f1_humedal_herbaceo_union,dif_EMIT_vs_S2_60m,p_perm_EMIT_vs_S2_60m,mcnemar_EMIT_vs_S2_60m,dif_union_vs_S2_60m,p_perm_union_vs_S2_60m,mcnemar_union_vs_S2_60m,indice,par,auc,lo,hi,p_perm
+E1,406,0.5203,0.652,0.548,0.361,0.5282,0.675,0.516,0.393,0.562,0.687,0.566,0.434,-0.0078,0.8164,65/68 p=0.862,0.0338,0.3836,64/50 p=0.223,,,,,,
+E3,406,0.51,0.653,0.508,0.369,0.5282,0.675,0.516,0.393,0.5505,0.692,0.534,0.425,-0.0182,0.6114,65/71 p=0.668,0.0224,0.5214,63/52 p=0.351,,,,,,
+E2,292,,,,,,,,,,,,,,,,,,,CAI,manglar_degradado vs manglar_intacto,0.684,0.619,0.749,0.0
+E2,238,,,,,,,,,,,,,,,,,,,CAI,manglar_degradado vs humedal_herbaceo,0.563,0.492,0.633,0.2975
+E2,292,,,,,,,,,,,,,,,,,,,NDLI,manglar_degradado vs manglar_intacto,0.185,0.137,0.235,0.0
+E2,238,,,,,,,,,,,,,,,,,,,NDLI,manglar_degradado vs humedal_herbaceo,0.451,0.379,0.524,0.6195
+E2,292,,,,,,,,,,,,,,,,,,,borde_rojo_nm,manglar_degradado vs manglar_intacto,0.43,0.381,0.48,0.0045
+E2,238,,,,,,,,,,,,,,,,,,,borde_rojo_nm,manglar_degradado vs humedal_herbaceo,0.482,0.422,0.542,0.6115

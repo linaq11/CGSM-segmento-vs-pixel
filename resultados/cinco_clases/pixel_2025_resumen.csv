@@ -1,0 +1,4 @@
+brazo,n_vars,macro_f1_oof,min_pliegue,max_pliegue,exactitud
+s2_multitemporal,30,0.645,0.511,0.668,0.685
+alphaearth,64,0.703,0.534,0.74,0.736
+s2_mas_alphaearth,94,0.698,0.525,0.744,0.728

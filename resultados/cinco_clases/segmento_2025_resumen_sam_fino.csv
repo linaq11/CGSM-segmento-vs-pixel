@@ -1,0 +1,6 @@
+segmentador,brazo,unidad,n_vars,macro_f1_oof,min_pliegue,max_pliegue,exactitud
+sam_fino,s2_multitemporal,segmento,30,0.472,0.392,0.528,0.535
+sam_fino,alphaearth,segmento,64,0.509,0.407,0.591,0.582
+sam_fino,s2_mas_alphaearth,segmento,94,0.509,0.397,0.578,0.572
+sam_fino,s2_mas_alphaearth_mas_sd,segmento,164,0.51,0.419,0.576,0.578
+sam_fino,pixel_mas_segmento,pixel + segmento,258,0.676,0.547,0.729,0.722

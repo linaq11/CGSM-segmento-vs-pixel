@@ -1,0 +1,4 @@
+brazo,macro_f1_oof,min_pliegue,max_pliegue,exactitud,cobertura,macro_f1_cubiertos,macro_f1_pixel_cubiertos,f1_agua,f1_humedal_herbaceo,f1_manglar_degradado,f1_manglar_intacto,f1_otro,f1_vegetacion_flotante
+sam_puntos_pintura_mejor,0.386,0.264,0.4,0.436,0.776,0.313,0.58,0.631,0.136,0.321,0.426,0.386,0.414
+sam_puntos_pintura_menor,0.568,0.431,0.598,0.631,0.201,0.314,0.464,0.763,0.224,0.538,0.722,0.56,0.602
+sam_puntos_objeto_propio,0.486,0.373,0.539,0.558,0.507,0.327,0.547,0.697,0.18,0.427,0.579,0.471,0.565

@@ -1,0 +1,5 @@
+segmentador,entrada,contraste,dif_macro_f1,p_permutacion_bloques,mcnemar_b,mcnemar_c,p_mcnemar
+felz_025ha,s2_multitemporal,segmento − pixel,0.0,1.0,48,44,0.7547
+felz_025ha,alphaearth,segmento − pixel,0.002,0.9135,25,24,1.0
+felz_025ha,s2_mas_alphaearth,segmento − pixel,0.005,0.6225,30,26,0.6889
+felz_025ha,pixel_mas_segmento,pixel+segmento − pixel,0.007,0.3295,20,14,0.3915

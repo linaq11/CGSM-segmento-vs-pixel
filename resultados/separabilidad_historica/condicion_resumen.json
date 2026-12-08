@@ -1,0 +1,19 @@
+{
+ "mejor_gamma_dic": {
+  "grupo": "G1 muerto-herbácea",
+  "variable": "gamma_HH_7__20251204_20251216",
+  "n1": 194,
+  "n0": 82,
+  "auc": 0.713,
+  "lo": 0.637,
+  "hi": 0.764,
+  "direccion": "mayor en grupo 1",
+  "auc_dprvi": 0.706,
+  "dif": 0.007,
+  "dif_lo": -0.039,
+  "dif_hi": 0.04
+ },
+ "pasa_C": false,
+ "jul_disponible": true,
+ "pasa_T": false
+}

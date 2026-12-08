@@ -1,0 +1,7 @@
+version,contraste,dif,p
+v1.1,alphaearth - s2_multitemporal,0.058,0.006
+v1.1,s2_mas_alphaearth - s2_multitemporal,0.052,0.0075
+v1.1,s2_mas_alphaearth - alphaearth,-0.006,0.4845
+v1.3,alphaearth - s2_multitemporal,0.018,0.407
+v1.3,s2_mas_alphaearth - s2_multitemporal,0.03,0.0755
+v1.3,s2_mas_alphaearth - alphaearth,0.011,0.4455

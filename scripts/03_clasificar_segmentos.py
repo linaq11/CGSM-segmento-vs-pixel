@@ -32,6 +32,8 @@ from shapely.ops import unary_union
 
 AQUI = Path(__file__).resolve().parent
 DATOS = AQUI / "datos"
+# INFORME2_LEYENDA=5: lectura principal en cinco clases (PLAN, desviación del 2026-11-18); etiquetas, píxel y salidas en cinco_clases/
+BASE = AQUI / "cinco_clases" if os.environ.get("INFORME2_LEYENDA") == "5" else AQUI
 MUESTRA = AQUI.parent.parent / "AVANCE TESIS" / "MUESTRA_2025"
 RAIZ = "projects/basic-buttress-338101/assets/cgsm_datacube_v1/s2/"
 BANDAS = ["B2", "B3", "B4", "B8", "B11", "B12"]
@@ -106,7 +108,7 @@ def variables_segmento(agg):
 
 def main():
     segn = sys.argv[sys.argv.index("--seg") + 1] if "--seg" in sys.argv else "sam"
-    d = pd.read_csv(AQUI / "variables_2025_puntos.csv")
+    d = pd.read_csv(BASE / "variables_2025_puntos.csv"); print("etiquetas:", BASE / "variables_2025_puntos.csv", sorted(d.clase_final.unique()), flush=True)
     ids, polis, crs = poligonos_de_puntos(DATOS / ("segmentos_%s.tif" % segn), d)
     d["sid"] = ids
     print("%s: %d puntos con segmento, %d sin (id 0); segmentos distintos %d; puntos que comparten segmento %d" % (segn, (ids > 0).sum(), (ids == 0).sum(), len(polis), int((d[d.sid > 0].sid.duplicated()).sum())), flush=True)
@@ -128,7 +130,8 @@ def main():
         if ds[c].isna().any(): ds[c] = ds[c].fillna(ds.groupby("clase_final")[c].transform("median"))
     clases = sorted(d.clase_final.unique()); y, bloques = d.clase_final.to_numpy(), d.bloque12.to_numpy()
     rng = np.random.default_rng(abl.SEMILLA)
-    pix = pd.read_csv(AQUI / "pixel_2025_oof.csv")
+    pix = pd.read_csv(BASE / "pixel_2025_oof.csv")
+    assert (pix.id.to_numpy() == d.id.to_numpy()).all() and (pix.clase_final.to_numpy() == d.clase_final.to_numpy()).all(), "píxel y etiquetas no coinciden"
     # contexto como rasgo (auditoría, punto 1): el pixel conserva sus 94 variables y anade las de su segmento
     for c in seg_cols:
         ds["seg_" + c] = ds[c].values; ds[c] = d[c].values
@@ -156,13 +159,13 @@ def main():
                 bor.append(dict(segmentador=segn, entrada=nombre, grupo=grupo, n=int(m.sum()), macro_f1_pixel=round(abl.macro(y[m], pp[m], clases), 3), macro_f1_segmento=round(abl.macro(y[m], pred[m], clases), 3),
                                 exactitud_pixel=round(float((pp[m] == y[m]).mean()), 3), exactitud_segmento=round(float((pred[m] == y[m]).mean()), 3)))
     sufijo = "_" + segn
-    pd.DataFrame(res).to_csv(AQUI / ("segmento_2025_resumen%s.csv" % sufijo), index=False)
-    pd.DataFrame(cls).to_csv(AQUI / ("segmento_2025_clases%s.csv" % sufijo), index=False)
-    pd.DataFrame(pr).to_csv(AQUI / ("segmento_2025_pruebas%s.csv" % sufijo), index=False)
-    pd.DataFrame(bor).to_csv(AQUI / ("segmento_2025_bordes%s.csv" % sufijo), index=False)
+    pd.DataFrame(res).to_csv(BASE / ("segmento_2025_resumen%s.csv" % sufijo), index=False)
+    pd.DataFrame(cls).to_csv(BASE / ("segmento_2025_clases%s.csv" % sufijo), index=False)
+    pd.DataFrame(pr).to_csv(BASE / ("segmento_2025_pruebas%s.csv" % sufijo), index=False)
+    pd.DataFrame(bor).to_csv(BASE / ("segmento_2025_bordes%s.csv" % sufijo), index=False)
     o = ds[["id", "clase_final", "borde_final", "bloque12", "pliegue", "sid", "area_ha"]].copy()
     for k, v in oofs.items(): o["oof_seg_" + k] = v
-    o.to_csv(AQUI / ("segmento_2025_oof%s.csv" % sufijo), index=False)
+    o.to_csv(BASE / ("segmento_2025_oof%s.csv" % sufijo), index=False)
     print(pd.DataFrame(bor).to_string(index=False))
 
 

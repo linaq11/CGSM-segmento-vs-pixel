@@ -34,7 +34,7 @@ def main():
     for c in COLS:
         if d[c].isna().any(): d[c] = d[c].fillna(d.groupby("clase_final")[c].transform("median"))
     hum = d.index[d.clase_final == "humedal_herbaceo"].to_numpy(); rng = np.random.default_rng(20261019); filas = []
-    for n in (40, 73, 90, 113):
+    for n in sorted(set(min(k, len(hum)) for k in (40, 73, 90, 113))):
         for r in range(5 if n < len(hum) else 1):
             keep = np.ones(len(d), bool); keep[rng.choice(hum, len(hum) - n, replace=False)] = False
             dd = d[keep].reset_index(drop=True); p = abl.oof(dd, COLS, 2600); y = dd.clase_final.to_numpy()

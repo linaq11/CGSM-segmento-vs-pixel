@@ -1,0 +1,5 @@
+segmentador,entrada,contraste,dif_macro_f1,p_permutacion_bloques,mcnemar_b,mcnemar_c,p_mcnemar
+sam,s2_multitemporal,segmento − pixel,-0.265,0.0,60,226,0.0
+sam,alphaearth,segmento − pixel,-0.261,0.0,34,202,0.0
+sam,s2_mas_alphaearth,segmento − pixel,-0.234,0.0,46,203,0.0
+sam,pixel_mas_segmento,pixel+segmento − pixel,-0.037,0.1295,24,40,0.0599

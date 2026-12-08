@@ -1,0 +1,48 @@
+segmentador,entrada,contraste,macro_f1_pixel,macro_f1_brazo,dif,p_permutacion,p_mcnemar,primario,p_holm,significativo_holm
+slic_fino,s2_mas_alphaearth,segmento − pixel,0.698,0.676,-0.021,0.1865,0.3634,True,1.0,False
+felz_025ha,alphaearth,segmento − pixel,0.703,0.705,0.002,0.9135,1.0,False,1.0,False
+felz_025ha,pixel_mas_segmento,pixel+segmento − pixel,0.698,0.705,0.007,0.3295,0.3915,False,1.0,False
+felz_025ha,s2_mas_alphaearth,segmento − pixel,0.698,0.702,0.005,0.6225,0.6889,False,1.0,False
+felz_025ha,s2_multitemporal,segmento − pixel,0.645,0.645,0.0,1.0,0.7547,False,1.0,False
+felz_1ha,alphaearth,segmento − pixel,0.703,0.697,-0.007,0.515,1.0,False,1.0,False
+felz_1ha,pixel_mas_segmento,pixel+segmento − pixel,0.698,0.707,0.009,0.253,0.5601,False,1.0,False
+felz_1ha,s2_mas_alphaearth,segmento − pixel,0.698,0.69,-0.007,0.6175,0.6718,False,1.0,False
+felz_1ha,s2_multitemporal,segmento − pixel,0.645,0.64,-0.005,0.7685,0.4635,False,1.0,False
+felz_ae_025ha,alphaearth,segmento − pixel,0.703,0.686,-0.017,0.122,0.4731,False,1.0,False
+felz_ae_025ha,pixel_mas_segmento,pixel+segmento − pixel,0.698,0.706,0.008,0.527,0.2005,False,1.0,False
+felz_ae_025ha,s2_mas_alphaearth,segmento − pixel,0.698,0.693,-0.005,0.725,1.0,False,1.0,False
+felz_ae_025ha,s2_multitemporal,segmento − pixel,0.645,0.659,0.014,0.334,0.5296,False,1.0,False
+sam,alphaearth,segmento − pixel,0.703,0.442,-0.261,0.0,0.0,False,0.0,True
+sam,pixel_mas_segmento,pixel+segmento − pixel,0.698,0.661,-0.037,0.1295,0.0599,False,1.0,False
+sam,s2_mas_alphaearth,segmento − pixel,0.698,0.464,-0.234,0.0,0.0,False,0.0,True
+sam,s2_multitemporal,segmento − pixel,0.645,0.381,-0.265,0.0,0.0,False,0.0,True
+sam,voto_mayoria_union,voto por mayoria − pixel,0.698,0.521,-0.177,0.0,0.0,False,0.0,True
+sam_fino,alphaearth,segmento − pixel,0.703,0.509,-0.194,0.0,0.0,False,0.0,True
+sam_fino,pixel_mas_segmento,pixel+segmento − pixel,0.698,0.676,-0.021,0.2275,0.6655,False,1.0,False
+sam_fino,s2_mas_alphaearth,segmento − pixel,0.698,0.509,-0.189,0.0,0.0,False,0.0,True
+sam_fino,s2_multitemporal,segmento − pixel,0.645,0.472,-0.173,0.0,0.0,False,0.0,True
+sam_fino,voto_mayoria_union,voto por mayoria − pixel,0.698,0.567,-0.13,0.0,0.0,False,0.0,True
+slic,alphaearth,segmento − pixel,0.703,0.478,-0.225,0.0,0.0,False,0.0,True
+slic,pixel_mas_segmento,pixel+segmento − pixel,0.698,0.707,0.01,0.5475,0.5114,False,1.0,False
+slic,s2_mas_alphaearth,segmento − pixel,0.698,0.505,-0.192,0.0,0.0,False,0.0,True
+slic,s2_multitemporal,segmento − pixel,0.645,0.451,-0.195,0.0005,0.0,False,0.017,True
+slic,voto_mayoria_union,voto por mayoria − pixel,0.698,0.487,-0.21,0.0,0.0,False,0.0,True
+slic_025ha,alphaearth,segmento − pixel,0.703,0.657,-0.046,0.0015,0.0003,False,0.045,True
+slic_025ha,pixel_mas_segmento,pixel+segmento − pixel,0.698,0.708,0.01,0.2585,0.4731,False,1.0,False
+slic_025ha,s2_mas_alphaearth,segmento − pixel,0.698,0.681,-0.017,0.247,0.1196,False,1.0,False
+slic_025ha,s2_multitemporal,segmento − pixel,0.645,0.626,-0.02,0.291,0.3821,False,1.0,False
+slic_025ha,voto_mayoria_union,voto por mayoria − pixel,0.698,0.695,-0.003,0.8065,0.6889,False,1.0,False
+slic_16ha,alphaearth,segmento − pixel,0.703,0.585,-0.118,0.001,0.0,False,0.031,True
+slic_16ha,pixel_mas_segmento,pixel+segmento − pixel,0.698,0.696,-0.002,0.924,0.324,False,1.0,False
+slic_16ha,s2_mas_alphaearth,segmento − pixel,0.698,0.592,-0.106,0.0005,0.0,False,0.017,True
+slic_16ha,s2_multitemporal,segmento − pixel,0.645,0.548,-0.097,0.002,0.0,False,0.058,False
+slic_16ha,voto_mayoria_union,voto por mayoria − pixel,0.698,0.597,-0.101,0.0,0.0,False,0.0,True
+slic_4ha,alphaearth,segmento − pixel,0.703,0.639,-0.065,0.0005,0.0014,False,0.017,True
+slic_4ha,pixel_mas_segmento,pixel+segmento − pixel,0.698,0.713,0.016,0.196,0.0293,False,1.0,False
+slic_4ha,s2_mas_alphaearth,segmento − pixel,0.698,0.658,-0.039,0.031,0.0314,False,0.837,False
+slic_4ha,s2_multitemporal,segmento − pixel,0.645,0.608,-0.038,0.195,0.0095,False,1.0,False
+slic_4ha,voto_mayoria_union,voto por mayoria − pixel,0.698,0.624,-0.073,0.0,0.0,False,0.0,True
+slic_fino,alphaearth,segmento − pixel,0.703,0.669,-0.034,0.0665,0.0414,False,1.0,False
+slic_fino,pixel_mas_segmento,pixel+segmento − pixel,0.698,0.696,-0.002,0.887,0.4709,False,1.0,False
+slic_fino,s2_multitemporal,segmento − pixel,0.645,0.603,-0.042,0.0775,0.0399,False,1.0,False
+slic_fino,voto_mayoria_union,voto por mayoria − pixel,0.698,0.665,-0.033,0.005,0.0614,False,0.14,False

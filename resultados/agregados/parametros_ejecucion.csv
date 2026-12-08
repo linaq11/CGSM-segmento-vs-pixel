@@ -1,0 +1,10 @@
+experimento,parametro,valor,fuente
+diferencia mínima detectable,"DMD interpolada a potencia 0,80",0.0163,MUESTRA_2025/dmd_2025.csv
+redes a 3 m,parches de 512 px,771.0,DEEP_LEARNING/gdl_replica/datos_cgsm/parches.csv
+redes a 3 m,cobertura válida del mosaico PlanetScope (%),40.4,"protocolos/PREREGISTRO_redes_3m.md (declarada, no recalculada)"
+preentrenamiento,puntos con píxeles sin datos (imputados),42.0,ssl_replica/cgsm/datos_cgsm/puntos.csv
+preentrenamiento,grupos de la tarea pretextual (k-medias),20.0,"scripts/preentrenamiento/10_parches_cgsm.py, K_GRUPOS"
+"preentrenamiento, réplica","ben-ge-800, exactitud media con preentrenamiento",0.622,protocolos/PREREGISTRO_ssl_replica.md (tabla de la réplica)
+"preentrenamiento, réplica","ben-ge-800, exactitud media con inicialización aleatoria",0.486,protocolos/PREREGISTRO_ssl_replica.md (tabla de la réplica)
+DeepLabV3+ exploratorio,teselas por pliegue,371.0,resultados/resultados_informe2.md (registro de la corrida)
+DeepLabV3+ exploratorio,ha pintadas por pliegue con etiquetas de referencia,131.0,resultados/resultados_informe2.md

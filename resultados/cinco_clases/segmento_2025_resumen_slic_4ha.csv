@@ -1,0 +1,6 @@
+segmentador,brazo,unidad,n_vars,macro_f1_oof,min_pliegue,max_pliegue,exactitud
+slic_4ha,s2_multitemporal,segmento,30,0.608,0.452,0.649,0.636
+slic_4ha,alphaearth,segmento,64,0.639,0.502,0.713,0.688
+slic_4ha,s2_mas_alphaearth,segmento,94,0.658,0.487,0.711,0.693
+slic_4ha,s2_mas_alphaearth_mas_sd,segmento,164,0.664,0.482,0.731,0.703
+slic_4ha,pixel_mas_segmento,pixel + segmento,258,0.713,0.554,0.769,0.75
